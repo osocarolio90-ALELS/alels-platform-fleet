@@ -45,11 +45,18 @@ public class DeviceDictionaryLoader {
 
                 if (inputStream == null) return loadFromDatabase(key);
 
-                DeviceDictionary dictionary =
-                        mapper.readValue(
-                                inputStream,
-                                DeviceDictionary.class
-                        );
+                com.fasterxml.jackson.databind.JsonNode root;
+                try (inputStream) { root = mapper.readTree(inputStream); }
+                if (!root.path("avl").isObject() || root.path("total_avl").asInt(-1) != root.path("avl").size())
+                    throw new IllegalArgumentException("Dictionary AVL count does not match its definitions: " + path);
+                var fields = root.path("avl").fields();
+                while (fields.hasNext()) {
+                    var entry = fields.next();
+                    var multiplier = entry.getValue().path("multiplier");
+                    if (!entry.getKey().matches("[0-9]+") || !multiplier.isNumber() || !Double.isFinite(multiplier.asDouble()))
+                        throw new IllegalArgumentException("Invalid AVL ID/multiplier in " + path + ": " + entry.getKey());
+                }
+                DeviceDictionary dictionary = mapper.treeToValue(root, DeviceDictionary.class);
 
                 if (dictionary == null) {
                     throw new RuntimeException(

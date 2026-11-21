@@ -8,7 +8,8 @@ import com.alels.gateway.model.TelemetryData;
 import com.alels.gateway.repository.NormalizedFieldRepository;
 import com.alels.gateway.repository.TelemetryNormalizedRepository;
 import com.alels.gateway.repository.UnknownIoRepository;
-import com.alels.gateway.util.TelemetryNumericNormalizer;
+import com.alels.gateway.dictionary.AvlValueConverter;
+import com.alels.gateway.dictionary.DeviceDictionaryLoader;
 
 public class NormalizationEngine {
 
@@ -59,6 +60,7 @@ public class NormalizationEngine {
 
         int inserted = 0;
         int skipped = 0;
+        var dictionary = DeviceDictionaryLoader.load(dictionaryCode);
 
         for (Map.Entry<String, Object> entry : ioData.entrySet()) {
 
@@ -106,7 +108,7 @@ public class NormalizationEngine {
             } else if ("TEXT".equals(valueType)) {
                 textValue = rawValue;
             } else {
-                Double rawDouble = toDouble(raw);
+                Double rawDouble = AvlValueConverter.numericValue(raw, dictionary.find(ioId));
                 if (rawDouble != null) {
                     double multiplier =
                             fieldInfo.getMultiplier() != null
@@ -118,8 +120,8 @@ public class NormalizationEngine {
                                     ? fieldInfo.getOffsetValue()
                                     : 0.0;
 
-                    numericValue = TelemetryNumericNormalizer.round((rawDouble * multiplier) + offset);
-                    textValue = TelemetryNumericNormalizer.formatDisplay(numericValue);
+                    numericValue = AvlValueConverter.scale(rawDouble, multiplier, offset);
+                    textValue = AvlValueConverter.formatEngineering(numericValue);
                 } else {
                     textValue = rawValue;
                 }
@@ -155,21 +157,6 @@ public class NormalizationEngine {
         );
     }
 
-    private static Double toDouble(Object value) {
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Number number) {
-            return number.doubleValue();
-        }
-
-        try {
-            return Double.parseDouble(String.valueOf(value));
-        } catch (Exception e) {
-            return null;
-        }
-    }
 
     private static Boolean toBoolean(Object value) {
         if (value == null) {

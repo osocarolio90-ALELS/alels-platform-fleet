@@ -7,6 +7,15 @@ import org.junit.jupiter.api.Test;
 
 class DeviceParameterGroupCatalogTest {
     @Test
+    void fmx125UsesItsOfficialSixSectionsInsteadOfFmc650Groups() {
+        var expected = java.util.List.of("Permanent I/O elements", "Eventual I/O elements", "OBD elements",
+                "OBD OEM elements", "BLE Sensors I/O elements", "CAN adapters elements");
+        assertEquals(expected, DeviceParameterGroupCatalog.groups("FMC125", "FMC125"));
+        assertEquals(expected, DeviceParameterGroupCatalog.groups("FMB125", "FMB125"));
+        assertEquals("CAN adapters elements", DeviceParameterGroupCatalog.canonicalGroup("FMC125", "FMC125", "LVCAN, ALLCAN300, CANCONTROL"));
+        assertEquals("BLE Sensors I/O elements", DeviceParameterGroupCatalog.canonicalGroup("FMB125", "FMB125", "Bluetooth Low Energy"));
+    }
+    @Test
     void fmbAndFmcUseTheSameCatalogWithinADeviceSeries() {
         assertEquals(DeviceParameterGroupCatalog.groups("FMB003", "FMB003"), DeviceParameterGroupCatalog.groups("FMC003", "FMC003"));
         assertEquals(DeviceParameterGroupCatalog.groups("FMB150", "FMB150"), DeviceParameterGroupCatalog.groups("FMC150", "FMC150"));

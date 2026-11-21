@@ -18,6 +18,8 @@ import java.util.function.Consumer;
 import java.util.stream.LongStream;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.alels.backend.serverops.shared.security.JwtUserContext;
@@ -421,7 +423,7 @@ class DeviceWorkspaceTripRouteServiceTest {
     }
 
     @Test
-    void rejectsPermanentHistoryDeletionForNonAdmin() {
+    void rejectsPermanentHistoryDeletionForClientUser() {
         assertThrows(ResponseStatusException.class, () -> service.deleteAllHistory(
                 user, 11L, new DeleteDeviceHistoryRequest("359000000000011")));
         verify(repository, never()).deleteAllHistory(any(), any());
@@ -429,18 +431,19 @@ class DeviceWorkspaceTripRouteServiceTest {
 
     @Test
     void rejectsPermanentHistoryDeletionWhenImeiConfirmationDoesNotMatch() {
-        JwtUserContext admin = new JwtUserContext(8L, 20L, "ADMIN", "admin@example.test", 1L);
-        when(deviceRepository.accessById(11L, 20L, "ADMIN"))
+        JwtUserContext admin = new JwtUserContext(8L, 20L, "OWNER", "admin@example.test", 1L);
+        when(deviceRepository.accessById(11L, 20L, "OWNER"))
                 .thenReturn(Optional.of(new DeviceAccess(11L, "359000000000011", 20L)));
         assertThrows(ResponseStatusException.class, () -> service.deleteAllHistory(
                 admin, 11L, new DeleteDeviceHistoryRequest("wrong-imei")));
         verify(repository, never()).deleteAllHistory(any(), any());
     }
 
-    @Test
-    void permanentlyDeletesScopedHistoryForAdminAndWritesAuditLog() {
-        JwtUserContext admin = new JwtUserContext(8L, 20L, "ADMIN", "admin@example.test", 1L);
-        when(deviceRepository.accessById(11L, 20L, "ADMIN"))
+    @ParameterizedTest
+    @ValueSource(strings = {"SUPERADMIN", "OWNER"})
+    void permanentlyDeletesScopedHistoryForAuthorizedRoleAndWritesAuditLog(String role) {
+        JwtUserContext admin = new JwtUserContext(8L, 20L, role, "authorized@example.test", 1L);
+        when(deviceRepository.accessById(11L, 20L, role))
                 .thenReturn(Optional.of(new DeviceAccess(11L, "359000000000011", 20L)));
         var deletion = new DeleteDeviceHistoryResponse("359000000000011", "2026-08-15T10:00:00Z",
                 10, 20, 30, 2, 4, 10, 1, 1);
@@ -453,12 +456,137 @@ class DeviceWorkspaceTripRouteServiceTest {
     }
 
 
+    @Test
+    void rejectsPermanentHistoryDeletionForAdmin() {
+        JwtUserContext admin = new JwtUserContext(8L, 20L, "ADMIN", "admin@example.test", 1L);
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> service.deleteAllHistory(admin, 11L, new DeleteDeviceHistoryRequest("359000000000011")));
+        assertEquals(403, error.getStatusCode().value());
+        verify(repository, never()).deleteAllHistory(any(), any());
+    }
+
     private void mockTripPoints(List<TelemetryPoint> points) {
         doAnswer(invocation -> {
             Consumer<TelemetryPoint> consumer = invocation.getArgument(4);
             points.forEach(consumer);
             return null;
         }).when(repository).scanPoints(eq("359000000000011"), any(), any(), any(), any());
+    }
+
+    @Test
+    void journeyIncludesBothIdleIntervalsAndChargesTransitionFuelExactlyOnce() {
+        authorized();
+        when(repository.vehicleEnergyCostProfile(11L, 20L)).thenReturn(Optional.of(new EnergyCostProfile(10_000.0, "IDR")));
+        Instant start = Instant.parse("2026-08-11T08:00:00Z");
+        mockTripPoints(List.of(
+                fuelPoint(1L, start, 20, 1.0, 80.0, 6.0, 100.0),
+                fuelPoint(2L, start.plusSeconds(60), 0, 1.0, 79.0, 6.0, 101.0),
+                fuelPoint(3L, start.plusSeconds(120), 20, 1.0, 78.5, 6.0, 101.5),
+                fuelPoint(4L, start.plusSeconds(180), 0, 1.0, 77.0, 6.0, 103.0),
+                fuelPoint(5L, start.plusSeconds(240), 0, 0.0, 76.3, 0.0, 103.7),
+                fuelPoint(6L, start.plusSeconds(300), 0, 0.0, 76.2, 0.0, 103.8)));
+
+        var response = service.trips(user, 11L, "2026-08-11T00:00:00Z", "2026-08-12T00:00:00Z");
+        assertEquals(5, response.trips().size()); // Existing phase history remains compatible.
+        assertEquals(2, response.journeys().size());
+        var stop = response.journeys().getFirst();
+        var journey = response.journeys().getLast();
+        assertEquals("STOP", stop.trip().type());
+        assertEquals("TRIP", journey.trip().type());
+        assertEquals(240, journey.trip().durationSeconds());
+        assertEquals(3.7, journey.trip().fuelConsumption(), 0.001);
+        assertEquals(37_000.0, journey.trip().fuelCost(), 0.001);
+        assertEquals(2, journey.idleDetails().size());
+        assertEquals(List.of(60L, 60L), journey.idleDetails().stream().map(idle -> idle.durationSeconds()).toList());
+        assertEquals(0.5, journey.idleDetails().getFirst().fuelConsumption(), 0.001);
+        assertEquals(5_000.0, journey.idleDetails().getFirst().fuelCost(), 0.001);
+        assertEquals(0.7, journey.idleDetails().getLast().fuelConsumption(), 0.001);
+        assertEquals(7_000.0, journey.idleDetails().getLast().fuelCost(), 0.001);
+        assertEquals(3.8, journey.trip().fuelConsumption() + stop.trip().fuelConsumption(), 0.001);
+        assertEquals(journey.trip().endTime(), stop.trip().startTime());
+    }
+
+    @Test
+    void initialIdleBelongsToFollowingEngineOnJourneyAndStopsSeparateJourneys() {
+        authorized();
+        Instant start = Instant.parse("2026-08-11T08:00:00Z");
+        mockTripPoints(List.of(point(1L, start, 0, 1), point(2L, start.plusSeconds(30), 0, 1),
+                point(3L, start.plusSeconds(60), 20, 1), point(4L, start.plusSeconds(120), 0, 0),
+                point(5L, start.plusSeconds(180), 20, 1)));
+        var response = service.trips(user, 11L, "2026-08-11T00:00:00Z", "2026-08-12T00:00:00Z");
+        assertEquals(List.of("TRIP", "STOP", "TRIP"), response.journeys().stream().map(item -> item.trip().type()).toList());
+        var earliest = response.journeys().getLast();
+        assertEquals(start.toString(), earliest.trip().startTime());
+        assertEquals(1, earliest.idleDetails().size());
+        assertEquals(60, earliest.idleDetails().getFirst().durationSeconds());
+        assertEquals(null, earliest.idleDetails().getFirst().fuelConsumption());
+        assertEquals(null, earliest.idleDetails().getFirst().fuelCost());
+    }
+
+    @Test
+    void offlineGapNeverBecomesIdleTimeOrFuelConsumption() {
+        authorized();
+        Instant start = Instant.parse("2026-08-11T08:00:00Z");
+        mockTripPoints(List.of(fuelPoint(1L, start, 0, 1.0, 80.0, null, 100.0),
+                fuelPoint(2L, start.plusSeconds(60), 0, 1.0, 79.0, null, 100.1),
+                fuelPoint(3L, start.plusSeconds(2000), 20, 1.0, 75.0, null, 105.0),
+                fuelPoint(4L, start.plusSeconds(2060), 20, 1.0, 74.0, null, 106.0)));
+        var response = service.trips(user, 11L, "2026-08-11T00:00:00Z", "2026-08-12T00:00:00Z");
+        assertEquals(2, response.journeys().size());
+        assertEquals(60, response.journeys().getLast().idleDetails().getFirst().durationSeconds());
+        assertEquals(0.1, response.journeys().getLast().trip().fuelConsumption(), 0.001);
+        assertEquals(1.0, response.journeys().getFirst().trip().fuelConsumption(), 0.001);
+    }
+
+    @Test
+    void rateBasedIdleAndJourneyUseTheSameExistingFuelAccumulator() {
+        authorized();
+        when(repository.vehicleEnergyCostProfile(11L, 20L)).thenReturn(Optional.of(new EnergyCostProfile(10_000.0, "IDR")));
+        Instant start = Instant.parse("2026-08-11T08:00:00Z");
+        mockTripPoints(List.of(fuelPoint(1L, start, 20, 1.0, 80.0, 6.0, null),
+                fuelPoint(2L, start.plusSeconds(60), 0, 1.0, 79.0, 6.0, null),
+                fuelPoint(3L, start.plusSeconds(120), 0, 0.0, 78.0, 6.0, null)));
+        var journey = service.trips(user, 11L, "2026-08-11T00:00:00Z", "2026-08-12T00:00:00Z").journeys().getLast();
+        assertEquals(0.2, journey.trip().fuelConsumption(), 0.001);
+        assertEquals(0.1, journey.idleDetails().getFirst().fuelConsumption(), 0.001);
+        assertEquals(1_000.0, journey.idleDetails().getFirst().fuelCost(), 0.001);
+    }
+
+    @Test
+    void activeIdleOnlyJourneyKeepsItsRealInProgressStatusAndNoInventedPrice() {
+        authorized();
+        Instant start = Instant.now().minusSeconds(120);
+        mockTripPoints(List.of(fuelPoint(1L, start, 0, 1.0, 80.0, null, 100.0),
+                fuelPoint(2L, start.plusSeconds(60), 0, 1.0, 79.0, null, 100.1)));
+        var journey = service.trips(user, 11L, start.minusSeconds(1).toString(), Instant.now().toString()).journeys().getFirst();
+        assertEquals("TRIP", journey.trip().type());
+        assertEquals("IN_PROGRESS", journey.trip().status());
+        assertEquals("IN_PROGRESS", journey.idleDetails().getFirst().status());
+        assertEquals(null, journey.idleDetails().getFirst().fuelCost());
+        assertEquals(0.1, journey.idleDetails().getFirst().fuelConsumption(), 0.001);
+    }
+
+    @Test
+    void journeyCounterResetUsesExistingRateFallbackWithoutNegativeFuel() {
+        authorized();
+        Instant start = Instant.parse("2026-08-11T08:00:00Z");
+        mockTripPoints(List.of(fuelPoint(1L, start, 20, 1.0, 80.0, 6.0, 100.0),
+                fuelPoint(2L, start.plusSeconds(60), 0, 1.0, 79.0, 6.0, 99.0),
+                fuelPoint(3L, start.plusSeconds(120), 0, 0.0, 78.0, 6.0, 99.1)));
+        var journey = service.trips(user, 11L, "2026-08-11T00:00:00Z", "2026-08-12T00:00:00Z").journeys().getLast();
+        assertEquals(0.2, journey.trip().fuelConsumption(), 0.001);
+        assertEquals(0.1, journey.idleDetails().getFirst().fuelConsumption(), 0.001);
+    }
+
+    @Test
+    void unresolvedStateDoesNotInventAStopOrEngineOnJourney() {
+        authorized();
+        Instant start = Instant.parse("2026-08-11T08:00:00Z");
+        mockTripPoints(List.of(pointWithSignals(1L, start, null, null, "UNKNOWN"),
+                pointWithSignals(2L, start.plusSeconds(60), null, null, "UNKNOWN")));
+        var result = service.trips(user, 11L, "2026-08-11T00:00:00Z", "2026-08-12T00:00:00Z");
+        assertEquals(0, result.trips().size());
+        assertEquals(0, result.journeys().size());
     }
 
     private void authorized() {

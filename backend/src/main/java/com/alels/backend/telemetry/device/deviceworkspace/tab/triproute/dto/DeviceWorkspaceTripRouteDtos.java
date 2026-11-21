@@ -38,7 +38,9 @@ public final class DeviceWorkspaceTripRouteDtos {
     public record TripPoint(Long telemetryId, String occurredAt, Double latitude, Double longitude,
                             Double speed, Integer angle, String movement, TripInstrumentSnapshot instruments) {}
     public record TripRouteOverlay(String tripId, List<TripPoint> track) {}
-    public record TripListResponse(List<TripSummary> trips, List<TripRouteOverlay> routes, String energyGroup) {}
+    public record TripJourney(TripSummary trip, List<TripSummary> idleDetails) {}
+    public record TripListResponse(List<TripSummary> trips, List<TripRouteOverlay> routes, String energyGroup,
+                                   List<TripJourney> journeys) {}
     public record SelectedRouteRange(String tripId, String from, String to) {}
     public record SelectedRoutesRequest(List<SelectedRouteRange> ranges) {}
     public record SelectedRoutesResponse(List<TripRouteOverlay> routes) {}

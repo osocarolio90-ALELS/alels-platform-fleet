@@ -37,6 +37,7 @@ public class BleObservationService {
     private final BleRssiDistanceEstimator distanceEstimator;
     private static final java.util.Set<String> MANUAL_CAN_385_MODELS = java.util.Set.of(
             "FMB640","FMC640","FMM640","FMC650","FMM650");
+    private static final java.util.Set<String> SIMPLE_BEACON_385_MODELS = java.util.Set.of("FMB125", "FMC125");
     private Map<String,String> identityMappings = Map.of();
     private Map<String,String> captureProfiles = Map.of();
     private java.util.Set<String> macIdentitySources = java.util.Set.of();
@@ -178,7 +179,8 @@ public class BleObservationService {
             }
             // These documented models define AVL385 as Manual CAN15; a BLE profile cannot override that definition.
             if (MANUAL_CAN_385_MODELS.contains(String.valueOf(packet.trackerModel()).trim().toUpperCase(java.util.Locale.ROOT))) telemetry.getIoData().remove("385");
-            else if(telemetry.getIoData().get("385") instanceof String simple385
+            else if(!SIMPLE_BEACON_385_MODELS.contains(String.valueOf(packet.trackerModel()).trim().toUpperCase(java.util.Locale.ROOT))
+                    && telemetry.getIoData().get("385") instanceof String simple385
                     && !"SIMPLE_BEACON_V1".equals(captureProfiles.get(access.imei()+"/385"))) {
                 telemetry.getIoData().remove("385");
                 errors.add(new ReceivedError(packet.id(),385,"PENDING_TRACKER_COMPATIBILITY_VERIFICATION",0,simple385));

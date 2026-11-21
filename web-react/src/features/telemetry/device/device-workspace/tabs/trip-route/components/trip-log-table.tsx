@@ -19,7 +19,7 @@ const BASE_CODES = new Set(["latitude", "longitude", "altitude", "angle", "speed
 export function TripLogTable({ deviceId, imei, selectedSegments, rangeIdentity }: Props) {
   const queryClient = useQueryClient();
   const role = normalizeRole(useAuthStore(state => state.user?.role));
-  const canDeleteAll = role === "SUPERADMIN" || role === "ADMIN";
+  const canDeleteAll = role === "SUPERADMIN" || role === "OWNER";
   const [search, setSearch] = useState("");
   const [columnsOpen, setColumnsOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);

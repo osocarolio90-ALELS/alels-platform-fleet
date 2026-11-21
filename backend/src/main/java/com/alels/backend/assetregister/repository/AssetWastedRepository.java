@@ -9,6 +9,9 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.lang.NonNull;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.alels.backend.assetregister.dto.AssetWastedDtos.AssetWastedRow;
 
@@ -61,10 +64,18 @@ public class AssetWastedRepository {
                 """.formatted(tableName)), actorUserId, id);
     }
 
+    @Transactional
     public void permanentDelete(String itemType, Long id) {
         String normalizedType = normalizeItemType(itemType);
         if (!tableAvailableFor(normalizedType)) return;
         String tableName = tableName(normalizedType);
+        if (jdbcTemplate.queryForList("SELECT id FROM " + tableName
+                + " WHERE id = ? AND deleted_at IS NOT NULL FOR UPDATE", Long.class, id).isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Wasted asset not found.");
+        }
+        if ("DEVICE".equals(normalizedType)) {
+            jdbcTemplate.update("DELETE FROM telemetry_group_devices WHERE device_id = ?", id);
+        }
         jdbcTemplate.update("DELETE FROM " + tableName + " WHERE id = ? AND deleted_at IS NOT NULL", id);
     }
 

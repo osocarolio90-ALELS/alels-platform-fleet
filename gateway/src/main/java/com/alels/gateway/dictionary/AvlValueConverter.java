@@ -3,7 +3,6 @@ package com.alels.gateway.dictionary;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import com.alels.gateway.util.TelemetryNumericNormalizer;
 
 public class AvlValueConverter {
 
@@ -54,12 +53,13 @@ public class AvlValueConverter {
             continue;
         }
 
-        double numericValue =
-                toDouble(rawValue);
+        Double numericValue = numericValue(rawValue, definition);
+        if (numericValue == null) {
+            converted.put(key, rawValue);
+            continue;
+        }
 
-        double realValue =
-                numericValue
-                        * definition.getMultiplier();
+        double realValue = scale(numericValue, definition.getMultiplier(), 0);
 
         String value =
                 formatValue(
@@ -76,20 +76,42 @@ public class AvlValueConverter {
     return converted;
 }
 
-    private static double toDouble(Object value) {
-        if (value instanceof Number number) {
-            return number.doubleValue();
-        }
-
+    /** Interpret signed wire integers using the selected model's documented width; keep source IO untouched. */
+    public static Double numericValue(Object value, AvlDefinition definition) {
+        if (value == null) return null;
         try {
-            return Double.parseDouble(String.valueOf(value));
-        } catch (Exception e) {
-            return 0.0;
+            if (definition != null && ("HEX".equalsIgnoreCase(definition.getType())
+                    || "ASCII".equalsIgnoreCase(definition.getType()))) return null;
+            double numeric = value instanceof Number n ? n.doubleValue() : Double.parseDouble(String.valueOf(value));
+            if (!Double.isFinite(numeric)) return null;
+            if (definition != null && "Signed".equalsIgnoreCase(definition.getType())
+                    && definition.getBytes() != null
+                    && java.util.Set.of("1", "2", "4").contains(definition.getBytes())
+                    && numeric >= 0 && numeric == Math.rint(numeric)) {
+                int bits = Integer.parseInt(definition.getBytes()) * 8;
+                double range = Math.scalb(1.0, bits);
+                if (numeric >= range / 2 && numeric < range) numeric -= range;
+            }
+            return numeric;
+        } catch (NumberFormatException invalidNumeric) {
+            return null;
         }
     }
 
+    /** RAW -> documented engineering unit; display-unit conversion belongs after this step. */
+    public static double scale(double raw, double multiplier, double offset) {
+        if (!Double.isFinite(raw) || !Double.isFinite(multiplier) || !Double.isFinite(offset))
+            throw new IllegalArgumentException("AVL numeric conversion must be finite");
+        return java.math.BigDecimal.valueOf(raw).multiply(java.math.BigDecimal.valueOf(multiplier))
+                .add(java.math.BigDecimal.valueOf(offset)).doubleValue();
+    }
+
+    public static String formatEngineering(Number value) {
+        return value == null ? null : java.math.BigDecimal.valueOf(value.doubleValue()).stripTrailingZeros().toPlainString();
+    }
+
     private static String formatValue(double value, String unit) {
-        String formattedValue = TelemetryNumericNormalizer.formatDisplay(value);
+        String formattedValue = formatEngineering(value);
 
         if (unit == null || unit.isBlank() || unit.equals("-")) {
             return formattedValue;

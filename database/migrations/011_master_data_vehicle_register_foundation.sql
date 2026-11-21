@@ -158,7 +158,7 @@ CREATE INDEX IF NOT EXISTS idx_vehicles_type_brand_model ON vehicles(vehicle_typ
 CREATE INDEX IF NOT EXISTS idx_vehicles_energy_country ON vehicles(energy_id, country_code) WHERE deleted_at IS NULL;
 CREATE INDEX IF NOT EXISTS idx_vehicles_plate_search ON vehicles(LOWER(plate_number)) WHERE deleted_at IS NULL;
 
-INSERT INTO vehicle_types(type_code, type_name, sort_order) VALUES
+WITH type_seed(type_code, type_name, sort_order) AS (VALUES
 ('PASSENGER_CAR', 'Passenger Car', 10),
 ('MOTORCYCLE', 'Motorcycle', 20),
 ('PICKUP', 'Pickup', 30),
@@ -179,6 +179,18 @@ INSERT INTO vehicle_types(type_code, type_name, sort_order) VALUES
 ('MARINE_VESSEL', 'Marine Vessel', 180),
 ('TRAIN', 'Train', 190),
 ('AIRCRAFT', 'Aircraft', 200)
+)
+INSERT INTO vehicle_types(type_code, type_name, sort_order)
+SELECT seed.type_code, seed.type_name, seed.sort_order
+FROM type_seed seed
+-- Master codes can be edited (for example PASSENGER_CAR -> 001).
+-- Re-running the seed must not create another row for the same vehicle type.
+WHERE NOT EXISTS (
+    SELECT 1 FROM vehicle_types existing
+    WHERE LOWER(TRIM(existing.type_name)) = LOWER(TRIM(seed.type_name))
+      AND existing.deleted_at IS NULL
+      AND existing.type_code <> seed.type_code
+)
 ON CONFLICT(type_code) DO UPDATE SET type_name = EXCLUDED.type_name, sort_order = EXCLUDED.sort_order, is_active = TRUE, updated_at = NOW();
 
 INSERT INTO vehicle_ownership_types(ownership_code, ownership_name, sort_order) VALUES

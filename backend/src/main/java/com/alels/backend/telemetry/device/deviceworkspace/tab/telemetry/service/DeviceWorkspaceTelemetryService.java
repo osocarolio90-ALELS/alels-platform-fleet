@@ -34,7 +34,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
 public class DeviceWorkspaceTelemetryService {
-    private static final int BOTTOM_ITEM_COUNT = 7;
+    private static final int BOTTOM_ITEM_COUNT = 14;
     private static final Set<String> REQUIRED_INSTRUMENT_SLOTS = Set.of("RPM", "SPEED");
     private static final int MAX_EVENT_PAGE_SIZE = 100;
     private static final int MAX_TRACK_POINTS = 500;
@@ -86,12 +86,41 @@ public class DeviceWorkspaceTelemetryService {
                     packet.deviceTime(), packet.serverTime()).orElse("UNKNOWN");
         }
 
+        WorkspaceConfiguration configuration = readConfiguration(deviceId, user.userId(), device.companyId());
+        Map<String, DataParameter> instruments = new LinkedHashMap<>();
+        if (packet != null) {
+            Set<String> receivedSources = parameters.stream().filter(DeviceWorkspaceTelemetryService::validInstrumentMeasurement)
+                    .map(parameter -> parameterKey(parameter.fieldCode(), parameter.parameterId()))
+                    .collect(java.util.stream.Collectors.toSet());
+            WorkspaceConfiguration missingSources = new WorkspaceConfiguration(
+                    configuration.instruments().stream().filter(mapping -> !receivedSources.contains(
+                            parameterKey(mapping.primaryFieldCode(), mapping.primaryParameterId()))).toList(),
+                    configuration.bottomItems().stream().filter(mapping -> !receivedSources.contains(
+                            parameterKey(mapping.primaryFieldCode(), mapping.primaryParameterId()))).toList());
+            for (DataParameter parameter : workspaceRepository.latestInstrumentParameters(device.info().imei(),
+                    packet.deviceTime(), packet.serverTime(), missingSources)) {
+                instruments.put(parameterKey(parameter.fieldCode(), parameter.parameterId()), withCanonicalDisplay(parameter));
+            }
+            for (DataParameter parameter : parameters) {
+                if (validInstrumentMeasurement(parameter)) {
+                    instruments.put(parameterKey(parameter.fieldCode(), parameter.parameterId()), parameter);
+                }
+            }
+        }
         return new WorkspaceTelemetryResponse(
                 device.info(), driver, vehicle, position, connection, packetInfo, vehicleStatus, parameters,
                 DeviceParameterGroupCatalog.groups(device.info().model(), dictionaryCode),
-                readConfiguration(deviceId, user.userId(), device.companyId()),
-                workspaceRepository.recentTrack(device.info().imei(), MAX_TRACK_POINTS)
+                configuration,
+                workspaceRepository.recentTrack(device.info().imei(), MAX_TRACK_POINTS),
+                List.copyOf(instruments.values())
         );
+    }
+
+    private static boolean validInstrumentMeasurement(DataParameter parameter) {
+        if (parameter.numericValue() != null) return Double.isFinite(parameter.numericValue());
+        if (parameter.booleanValue() != null) return true;
+        String value = parameter.value() == null ? "" : parameter.value().trim().toLowerCase(Locale.ROOT);
+        return !Set.of("", "-", "–", "—", "n/a", "null", "undefined", "waiting for data", "nan", "infinity", "-infinity").contains(value);
     }
 
     private String resolveVehicleStatus(List<DataParameter> parameters) {
@@ -403,10 +432,7 @@ public class DeviceWorkspaceTelemetryService {
     private static String formatNumber(Double value) {
         if (value == null) return "-";
         if (!Double.isFinite(value)) return String.valueOf(value);
-        double rounded = java.math.BigDecimal.valueOf(value)
-                .setScale(2, java.math.RoundingMode.HALF_UP).doubleValue();
-        if (Math.rint(rounded) == rounded) return Long.toString((long) rounded);
-        return String.format(Locale.ROOT, "%.2f", rounded);
+        return java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();
     }
 
     private static String clean(String value) {

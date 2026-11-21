@@ -23,7 +23,7 @@ public class DeviceWorkspaceDataSourceRepository {
             LIMIT 2000
         ), ranked AS (
             SELECT n.field_code,n.field_name,n.unit,n.category,n.source_io_id,n.source_protocol,n.dictionary_code,n.source_name,
-                   COALESCE(n.raw_value,n.numeric_value::text,n.text_value,n.boolean_value::text) AS last_value,
+                   COALESCE(n.numeric_value::text,n.boolean_value::text,n.text_value,n.raw_value) AS last_value,
                    r.server_time,
                    COUNT(*) OVER (PARTITION BY n.field_code,COALESCE(n.source_io_id,'')) AS sample_count,
                    BOOL_OR(n.numeric_value IS NOT NULL) OVER (PARTITION BY n.field_code,COALESCE(n.source_io_id,'')) AS numeric_available,

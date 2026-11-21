@@ -4,6 +4,10 @@ import java.util.Objects;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -14,6 +18,8 @@ import com.alels.backend.telemetry.device.deviceworkspace.tab.telemetry.dto.Devi
 import com.alels.backend.telemetry.device.deviceworkspace.tab.telemetry.dto.DeviceWorkspaceTelemetryDtos.RecentEvent;
 import com.alels.backend.telemetry.device.deviceworkspace.tab.telemetry.dto.DeviceWorkspaceTelemetryDtos.TrackPoint;
 import com.alels.backend.telemetry.device.deviceworkspace.tab.telemetry.dto.DeviceWorkspaceTelemetryDtos.VehicleInfo;
+import com.alels.backend.telemetry.device.deviceworkspace.tab.telemetry.dto.DeviceWorkspaceTelemetryDtos.InstrumentMapping;
+import com.alels.backend.telemetry.device.deviceworkspace.tab.telemetry.dto.DeviceWorkspaceTelemetryDtos.WorkspaceConfiguration;
 
 @Repository
 public class DeviceWorkspaceTelemetryRepository {
@@ -243,13 +249,70 @@ public class DeviceWorkspaceTelemetryRepository {
                 LEFT JOIN device_io_mappings mapping ON mapping.id = normalized.mapping_id
                 WHERE normalized.telemetry_id = ? AND normalized.imei = ?
                 ORDER BY normalized.id
-                """, (rs, rowNum) -> new DataParameter(
+                """, (rs, rowNum) -> normalizedParameter(rs), telemetryId, imei);
+    }
+
+    private static DataParameter normalizedParameter(ResultSet rs) throws SQLException {
+        return new DataParameter(
                     rs.getString("field_code"), rs.getString("label"), rs.getString("display_value"),
                     rs.getObject("numeric_value", Double.class), rs.getObject("boolean_value", Boolean.class),
                     rs.getString("unit"), rs.getString("source_io_id"), rs.getString("category"),
                     rs.getString("source_protocol"), rs.getString("dictionary_code"),
                     rs.getObject("device_model_id", Long.class)
-                ), telemetryId, imei);
+                );
+    }
+
+    private record InstrumentSource(String field, String io) {}
+
+    /** Last valid values for the selected sources, scoped to this receiver and the latest packet's time. */
+    public List<DataParameter> latestInstrumentParameters(String imei, String deviceTime, String serverTime,
+                                                         WorkspaceConfiguration configuration) {
+        var sources = new LinkedHashSet<InstrumentSource>();
+        for (InstrumentMapping mapping : configuration.instruments()) {
+            addInstrumentSource(sources, mapping.primaryFieldCode(), mapping.primaryParameterId());
+            addInstrumentSource(sources, mapping.fallbackFieldCode(), mapping.fallbackParameterId());
+        }
+        for (InstrumentMapping mapping : configuration.bottomItems()) {
+            addInstrumentSource(sources, mapping.primaryFieldCode(), mapping.primaryParameterId());
+        }
+        if (sources.isEmpty()) return List.of();
+        var arguments = new ArrayList<Object>();
+        String values = sources.stream().map(source -> {
+            arguments.add(source.field());
+            arguments.add(source.io());
+            return "(?::text, ?::text)";
+        }).collect(java.util.stream.Collectors.joining(","));
+        arguments.add(imei);
+        arguments.add(deviceTime);
+        arguments.add(serverTime);
+        arguments.add(serverTime);
+        return jdbc.query("""
+                WITH sources(field_code, io_id) AS (VALUES %s)
+                SELECT DISTINCT ON (n.field_code, COALESCE(n.source_io_id, ''))
+                       n.field_code, COALESCE(NULLIF(n.field_name, ''), n.field_code) AS label,
+                       COALESCE(n.text_value, n.numeric_value::text, n.boolean_value::text, n.raw_value) AS display_value,
+                       n.numeric_value, n.boolean_value, n.unit, n.source_io_id,
+                       COALESCE(NULLIF(mapping.category, ''), NULLIF(n.category, ''), 'OTHER') AS category,
+                       n.source_protocol, n.dictionary_code, n.device_model_id
+                FROM telemetry_normalized n
+                JOIN sources s ON s.field_code = n.field_code AND s.io_id = COALESCE(n.source_io_id, '')
+                JOIN telemetry t ON t.id = n.telemetry_id AND t.imei = n.imei
+                LEFT JOIN device_io_mappings mapping ON mapping.id = n.mapping_id
+                WHERE n.imei = ?
+                  AND COALESCE(t.device_time, t.server_time) <= COALESCE(?::timestamptz, ?::timestamptz)
+                  AND t.server_time <= ?::timestamptz
+                  AND ((n.numeric_value IS NOT NULL AND n.numeric_value::text NOT IN ('NaN', 'Infinity', '-Infinity'))
+                       OR n.boolean_value IS NOT NULL
+                       OR (n.numeric_value IS NULL AND n.boolean_value IS NULL
+                           AND LOWER(TRIM(COALESCE(n.text_value, n.raw_value, ''))) NOT IN
+                          ('', '-', '–', '—', 'n/a', 'null', 'undefined', 'waiting for data', 'nan', 'infinity', '-infinity')))
+                ORDER BY n.field_code, COALESCE(n.source_io_id, ''),
+                         COALESCE(t.device_time, t.server_time) DESC, t.server_time DESC, t.id DESC, n.id DESC
+                """.formatted(values), (rs, rowNum) -> normalizedParameter(rs), arguments.toArray());
+    }
+
+    private static void addInstrumentSource(java.util.Set<InstrumentSource> sources, String field, String io) {
+        if (field != null && !field.isBlank()) sources.add(new InstrumentSource(field, io == null ? "" : io));
     }
 
     public Optional<DataParameter> latestIgnitionParameter(String imei, String deviceTime, String serverTime) {

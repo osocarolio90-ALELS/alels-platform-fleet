@@ -62,7 +62,8 @@ public final class DeviceWorkspaceTelemetryDtos {
     public record WorkspaceTelemetryResponse(
             DeviceInfo device, DriverInfo driver, VehicleInfo vehicle, PositionInfo position,
             ConnectionInfo connection, PacketInfo packet, String vehicleStatus, List<DataParameter> dataReceived,
-            List<String> parameterGroups, WorkspaceConfiguration configuration, List<TrackPoint> track
+            List<String> parameterGroups, WorkspaceConfiguration configuration, List<TrackPoint> track,
+            List<DataParameter> instrumentData
     ) {}
 
     public record HistoricalRoutesResponse(List<List<TrackPoint>> routes) {}

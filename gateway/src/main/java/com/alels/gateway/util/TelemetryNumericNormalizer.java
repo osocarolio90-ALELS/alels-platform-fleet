@@ -10,8 +10,8 @@ import com.alels.gateway.model.TelemetryData;
 /**
  * Canonical numeric policy for telemetry entering an ALELS persistence path.
  *
- * <p>Coordinates deliberately keep their navigation precision. Other telemetry
- * numeric values are rounded to at most two decimal places before persistence.
+ * <p>Coordinates deliberately keep their navigation precision. Raw AVL numeric precision is retained before applying dictionary multipliers.
+ * HDOP keeps its existing rounding policy.
  * Integer values remain integers. Presentation code can render a non-integer
  * value with exactly two decimal places without changing its stored meaning.</p>
  */
@@ -45,18 +45,17 @@ public final class TelemetryNumericNormalizer {
             return value;
         }
         if (value instanceof BigDecimal decimal) {
-            return stripIntegral(decimal.setScale(SCALE, RoundingMode.HALF_UP));
+            return stripIntegral(decimal);
         }
         if (value instanceof Float || value instanceof Double) {
             double number = ((Number) value).doubleValue();
             if (!Double.isFinite(number)) {
                 return value;
             }
-            double rounded = round(number);
-            if (Math.rint(rounded) == rounded && rounded >= Long.MIN_VALUE && rounded <= Long.MAX_VALUE) {
-                return (long) rounded;
+            if (Math.rint(number) == number && number >= Long.MIN_VALUE && number <= Long.MAX_VALUE) {
+                return (long) number;
             }
-            return rounded;
+            return number;
         }
         return value;
     }

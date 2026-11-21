@@ -51,7 +51,7 @@ export function GroupForm({ group, devices, notice, saving, onCancel, onSave }: 
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (!name.trim() || ids.length === 0) return;
+    if (!name.trim() || (!group && ids.length === 0)) return;
     onSave({ groupName: name.trim().toUpperCase(), description: description.trim(), deviceIds: ids });
   }
 
@@ -71,7 +71,7 @@ export function GroupForm({ group, devices, notice, saving, onCancel, onSave }: 
         } />
         <div className="flex justify-end gap-3">
           <Button type="button" variant="outline" onClick={onCancel}><X className="h-4 w-4" /> Cancel</Button>
-          <Button type="submit" disabled={saving || !name.trim() || ids.length === 0}><Save className="h-4 w-4" /> Save</Button>
+          <Button type="submit" disabled={saving || !name.trim() || (!group && ids.length === 0)}><Save className="h-4 w-4" /> Save</Button>
         </div>
       </form>
     </OrganizationTableCard>

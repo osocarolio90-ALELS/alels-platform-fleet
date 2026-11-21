@@ -1,14 +1,14 @@
 import { useId } from "react";
 
-type Props={label:string;value:number|null|undefined;unit:string;max:number;major:number[];accent?:"blue"|"red"};
-export function InstrumentGauge({label,value,unit,max,major}:Props){
+type Props={label:string;value:number|null|undefined;unit:string;max:number;major:number[];accent?:"blue"|"red";edgeAligned?:boolean};
+export function InstrumentGauge({label,value,unit,max,major,edgeAligned=false}:Props){
  const available=typeof value==="number"&&Number.isFinite(value);
  const safe=Math.max(0,Math.min(max,available?value:0));
  const start=225,end=495,needle=start+(safe/max)*(end-start),minorCount=Math.max(30,(major.length-1)*5);
  const redZone=label.toUpperCase()==="RPM";
  const id=useId().replace(/[^a-zA-Z0-9_-]/g,"");
  return <div className={`dw-gauge${available?"":" is-unavailable"}`}>
-  <svg data-preserve-tone viewBox="0 0 260 225" role="img" aria-labelledby={`${id}-title ${id}-description`}>
+  <svg data-preserve-tone viewBox={edgeAligned?"19 0 222 225":"0 0 260 225"} role="img" aria-labelledby={`${id}-title ${id}-description`}>
    <title id={`${id}-title`}>{label} instrument</title>
    <desc id={`${id}-description`}>{available?`${Math.round(safe)} ${unit}`:"Data unavailable"}</desc>
    <defs>

@@ -19,7 +19,7 @@ public class BleObservationRepository {
             long companyId, long gatewayId, long beforeId, int limit) {
         return jdbc.query("""
                 SELECT t.id,t.server_time,t.device_time,t.protocol,t.channel,t.io_data::text AS io_json,
-                       t.latitude,t.longitude,t.altitude,t.hdop,t.satellites,COALESCE(dm.model_name,d.device_model) AS tracker_model
+                       t.latitude,t.longitude,t.altitude,t.hdop,t.satellites,COALESCE(dm.model_code,dm.model_name,d.device_model) AS tracker_model
                 FROM telemetry t JOIN devices d ON d.imei=t.imei
                 LEFT JOIN device_models dm ON dm.id=d.device_model_id
                 WHERE d.company_id=? AND d.id=? AND t.id<?
@@ -166,7 +166,7 @@ public class BleObservationRepository {
                 WITH candidates AS MATERIALIZED (
                 SELECT t.id,t.imei,t.packet_sequence,t.server_time,t.device_time,t.protocol,t.channel,
                        t.io_data::text io_json,t.latitude,t.longitude,t.altitude,t.hdop,t.satellites,
-                       d.id gateway_id,d.company_id,COALESCE(dm.model_name,d.device_model) tracker_model,
+                       d.id gateway_id,d.company_id,COALESCE(dm.model_code,dm.model_name,d.device_model) tracker_model,
                        COALESCE(r.raw_hex,r.raw_json,r.payload) source_raw,
                        alels_ble_source_key(t.imei,t.protocol,t.channel,t.packet_sequence,
                            COALESCE(r.raw_hex,r.raw_json,r.payload)) source_key
@@ -174,7 +174,8 @@ public class BleObservationRepository {
                 LEFT JOIN device_models dm ON dm.id=d.device_model_id
                 LEFT JOIN LATERAL (SELECT raw_hex,raw_json,payload FROM raw_packets
                     WHERE id=t.raw_packet_id AND imei=t.imei ORDER BY received_at DESC LIMIT 1) r ON TRUE
-                WHERE d.company_id IS NOT NULL AND t.io_data ??| ARRAY['548','10500']
+                WHERE d.company_id IS NOT NULL AND (t.io_data ??| ARRAY['548','10500']
+                    OR (t.io_data ?? '385' AND UPPER(TRIM(COALESCE(dm.model_code,dm.model_name,d.device_model))) IN ('FMB125','FMC125')))
                   AND NOT EXISTS(SELECT 1 FROM ble_observations o WHERE o.company_id=d.company_id
                     AND o.source_telemetry_id=t.id AND o.source_telemetry_server_time=t.server_time AND o.decoder_revision=1
                     AND COALESCE(o.decoded_payload->>'_decoderConfiguration',o.parser_error->>'_decoderConfiguration','')=?)
@@ -199,6 +200,8 @@ public class BleObservationRepository {
                 new org.springframework.jdbc.datasource.DataSourceTransactionManager(java.util.Objects.requireNonNull(jdbc.getDataSource())));
         transaction.executeWithoutResult(status->{
             var packet=pending.packet();
+            boolean simple385=java.util.Set.of("FMB125","FMC125").contains(
+                    String.valueOf(packet.trackerModel()).trim().toUpperCase(java.util.Locale.ROOT));
             jdbc.queryForObject("SELECT pg_advisory_xact_lock(?)",Object.class,packet.id());
             try {
                 String raw=pending.raw();
@@ -210,8 +213,9 @@ public class BleObservationRepository {
                 if(!existing.isEmpty())sourceKey=existing.getFirst();
                 var io=mapper.readValue(packet.ioJson(),new com.fasterxml.jackson.core.type.TypeReference<Map<String,Object>>(){});
                 var results=new java.util.ArrayList<com.alels.gateway.parser.EyeBeaconParser.Result>();
-                for(int id:new int[]{548,10500}) {
+                for(int id:new int[]{385,548,10500}) {
                     if(!io.containsKey(Integer.toString(id)))continue;
+                    if(id==385 && !simple385)continue;
                     var blocks=page.beacons().stream().filter(c->c.source().ioId()==id).toList();
                     var failures=page.errors().stream().filter(e->e.ioId()==id).map(e->
                         new com.alels.gateway.parser.EyeBeaconParser.ParseError(e.code(),e.byteOffset(),e.rawHex())).toList();
@@ -230,7 +234,7 @@ public class BleObservationRepository {
                     packet.observedAt()==null?null:java.sql.Timestamp.from(packet.observedAt()),java.sql.Timestamp.from(packet.receivedAt()),
                     packet.latitude(),packet.longitude(),packet.altitude(),packet.hdop(),packet.satellites(),mapper.writeValueAsString(results));
                 for(var card:page.beacons()) {
-                    if(card.source().ioId()!=548 && card.source().ioId()!=10500)continue;
+                    if(card.source().ioId()!=385 && card.source().ioId()!=548 && card.source().ioId()!=10500)continue;
                     boolean partial=page.errors().stream().anyMatch(e->e.ioId()==card.source().ioId());
                     var snapshot=mapper.<com.fasterxml.jackson.databind.node.ObjectNode>valueToTree(card);
                     snapshot.put("_decoderConfiguration",configuration);
@@ -241,8 +245,8 @@ public class BleObservationRepository {
                         """,mapper.writeValueAsString(snapshot),card.measurement().batteryMillivolts(),partial,pending.companyId(),packet.id(),
                             java.sql.Timestamp.from(packet.receivedAt()),card.source().ioId(),card.source().blockIndex());
                 }
-                jdbc.update("UPDATE ble_observations SET decoder_revision=1,decoded_at=clock_timestamp(),parser_error=CASE WHEN decoded_payload IS NULL THEN COALESCE(parser_error,'{}'::jsonb)||jsonb_build_object('_decoderConfiguration',?::text) ELSE parser_error END WHERE company_id=? AND source_telemetry_id=? AND source_telemetry_server_time=? AND io_id IN(548,10500)",
-                    configuration,pending.companyId(),packet.id(),java.sql.Timestamp.from(packet.receivedAt()));
+                jdbc.update("UPDATE ble_observations SET decoder_revision=1,decoded_at=clock_timestamp(),parser_error=CASE WHEN decoded_payload IS NULL THEN COALESCE(parser_error,'{}'::jsonb)||jsonb_build_object('_decoderConfiguration',?::text) ELSE parser_error END WHERE company_id=? AND source_telemetry_id=? AND source_telemetry_server_time=? AND (io_id IN(548,10500) OR (io_id=385 AND ?))",
+                    configuration,pending.companyId(),packet.id(),java.sql.Timestamp.from(packet.receivedAt()),simple385);
             } catch(Exception failure) {throw new IllegalStateException("BLE decoded persistence failed for telemetry "+packet.id(),failure);}
         });
     }

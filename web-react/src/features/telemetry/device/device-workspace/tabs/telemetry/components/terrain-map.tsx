@@ -200,14 +200,14 @@ export default function TerrainMap({
 
     const zoomChanged = lastZoomRef.current !== zoom;
     const followActivated = follow && !lastFollowRef.current;
-    if (follow && (zoomChanged || followActivated) && map.loaded()) {
+    if ((zoomChanged || followActivated) && map.loaded()) {
       const targetZoom = zoomChanged ? zoom : map.getZoom();
       map.stop();
       map.easeTo({
-        center: [longitude, latitude],
+        center: follow ? [longitude, latitude] : map.getCenter(),
         zoom: targetZoom,
-        pitch: PERFORMANCE_PITCH,
-        offset: viewportOffset(viewportPadding),
+        pitch: follow ? PERFORMANCE_PITCH : map.getPitch(),
+        offset: follow ? viewportOffset(viewportPadding) : [0, 0],
         duration: 450,
         easing: value => 1 - Math.pow(1 - value, 3),
       });

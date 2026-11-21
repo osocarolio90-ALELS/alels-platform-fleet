@@ -36,5 +36,13 @@
     "unit": "-",
     "multiplier": 1,
     "category": "Permanent I/O elements"
+  },
+  "68": {
+    "name": "Battery Current",
+    "bytes": "2",
+    "type": "Unsigned",
+    "unit": "mA",
+    "multiplier": 1,
+    "category": "Permanent I/O elements"
   }
 }

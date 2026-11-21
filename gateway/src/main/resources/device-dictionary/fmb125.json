@@ -1,0 +1,5773 @@
+{
+  "model": "FMB125",
+  "source": "https://wiki.teltonika-gps.com/view/FMC125_Teltonika_Data_Sending_Parameters_ID",
+  "total_avl": 640,
+  "avl": {
+    "1": {
+      "name": "Digital Input 1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "2": {
+      "name": "Digital Input 2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "3": {
+      "name": "Digital Input 3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "4": {
+      "name": "Pulse Counter Din1",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "5": {
+      "name": "Pulse Counter Din2",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "6": {
+      "name": "Analog Input 2",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "V",
+      "multiplier": 0.001,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "9": {
+      "name": "Analog Input 1",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "V",
+      "multiplier": 0.001,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10": {
+      "name": "SD Status",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "11": {
+      "name": "ICCID1",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "12": {
+      "name": "Fuel Used GPS",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 0.001,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "13": {
+      "name": "Fuel Rate GPS",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "l/100km",
+      "multiplier": 0.01,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "14": {
+      "name": "ICCID2",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "15": {
+      "name": "Eco Score",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 0.01,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "16": {
+      "name": "Total Odometer",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": "Official description: Total Odometer value in meters; unit column is unspecified."
+    },
+    "17": {
+      "name": "Axis X",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "mG",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "18": {
+      "name": "Axis Y",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "mG",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "19": {
+      "name": "Axis Z",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "mG",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "20": {
+      "name": "BLE Battery #2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "21": {
+      "name": "GSM Signal",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "22": {
+      "name": "BLE Battery #3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "23": {
+      "name": "BLE Battery #4",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "24": {
+      "name": "Speed",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "km/h",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "25": {
+      "name": "BLE Temperature #1",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.01,
+      "category": "BLE Sensors I/O elements",
+      "description": "Sensor-dependent multiplier in official table; verify the configured sensor format."
+    },
+    "26": {
+      "name": "BLE Temperature #2",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.01,
+      "category": "BLE Sensors I/O elements",
+      "description": "Sensor-dependent multiplier in official table; verify the configured sensor format."
+    },
+    "27": {
+      "name": "BLE Temperature #3",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.01,
+      "category": "BLE Sensors I/O elements",
+      "description": "Sensor-dependent multiplier in official table; verify the configured sensor format."
+    },
+    "28": {
+      "name": "BLE Temperature #4",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.01,
+      "category": "BLE Sensors I/O elements",
+      "description": "Sensor-dependent multiplier in official table; verify the configured sensor format."
+    },
+    "29": {
+      "name": "BLE Battery #1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "30": {
+      "name": "Number of DTC",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "31": {
+      "name": "Engine Load",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "32": {
+      "name": "Coolant Temperature",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "33": {
+      "name": "Short Fuel Trim",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "34": {
+      "name": "Fuel pressure",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kPa",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "35": {
+      "name": "Intake MAP",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "kPa",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "36": {
+      "name": "Engine RPM",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "rpm",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "37": {
+      "name": "Vehicle Speed",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "km/h",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "38": {
+      "name": "Timing Advance",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "39": {
+      "name": "Intake Air Temperature",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "40": {
+      "name": "MAF",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "g/sec",
+      "multiplier": 0.01,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "41": {
+      "name": "Throttle Position",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "42": {
+      "name": "Runtime since engine start",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "s",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "43": {
+      "name": "Distance Traveled MIL On",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "44": {
+      "name": "Relative Fuel Rail Pressure",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kPa",
+      "multiplier": 0.1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "45": {
+      "name": "Direct Fuel Rail Pressure",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kPa",
+      "multiplier": 10.0,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "46": {
+      "name": "Commanded EGR",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "47": {
+      "name": "EGR Error",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "48": {
+      "name": "Fuel Level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "49": {
+      "name": "Distance Since Codes Clear",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "50": {
+      "name": "Barometic Pressure",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "kPa",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "51": {
+      "name": "Control Module Voltage",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "V",
+      "multiplier": 0.001,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "52": {
+      "name": "Absolute Load Value",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "53": {
+      "name": "Ambient Air Temperature",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "54": {
+      "name": "Time Run With MIL On",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "55": {
+      "name": "Time Since Codes Cleared",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "56": {
+      "name": "Absolute Fuel Rail Pressure",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kPa",
+      "multiplier": 10.0,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "57": {
+      "name": "Hybrid battery pack life",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "58": {
+      "name": "Engine Oil Temperature",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "59": {
+      "name": "Fuel injection timing",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°",
+      "multiplier": 0.01,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "60": {
+      "name": "Fuel Rate",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "L/h",
+      "multiplier": 0.01,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "61": {
+      "name": "Geofence zone 06",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "62": {
+      "name": "Geofence zone 07",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "63": {
+      "name": "Geofence zone 08",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "64": {
+      "name": "Geofence zone 09",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "65": {
+      "name": "Geofence zone 10",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "66": {
+      "name": "External Voltage",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "V",
+      "multiplier": 0.001,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "67": {
+      "name": "Battery Voltage",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "V",
+      "multiplier": 0.001,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "68": {
+      "name": "Battery Current",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "A",
+      "multiplier": 0.001,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "69": {
+      "name": "GNSS Status",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "70": {
+      "name": "Geofence zone 11",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "71": {
+      "name": "Dallas Temperature ID 4",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "72": {
+      "name": "Dallas Temperature 1",
+      "bytes": "4",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "73": {
+      "name": "Dallas Temperature 2",
+      "bytes": "4",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "74": {
+      "name": "Dallas Temperature 3",
+      "bytes": "4",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "75": {
+      "name": "Dallas Temperature 4",
+      "bytes": "4",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "76": {
+      "name": "Dallas Temperature ID 1",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "77": {
+      "name": "Dallas Temperature ID 2",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "78": {
+      "name": "iButton",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "79": {
+      "name": "Dallas Temperature ID 3",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "80": {
+      "name": "Data Mode",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "81": {
+      "name": "Vehicle Speed",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "km/h",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "82": {
+      "name": "Accelerator Pedal Position",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "83": {
+      "name": "Fuel Consumed",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 0.1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "84": {
+      "name": "Fuel Level",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 0.1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "85": {
+      "name": "Engine RPM",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "rpm",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "86": {
+      "name": "BLE Humidity #1",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%RH",
+      "multiplier": 0.1,
+      "category": "BLE Sensors I/O elements",
+      "description": "Sensor-dependent multiplier in official table; verify the configured sensor format."
+    },
+    "87": {
+      "name": "Total Mileage",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "88": {
+      "name": "Geofence zone 12",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "89": {
+      "name": "Fuel level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "90": {
+      "name": "Door Status",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "91": {
+      "name": "Geofence zone 13",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "92": {
+      "name": "Geofence zone 14",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "93": {
+      "name": "Geofence zone 15",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "94": {
+      "name": "Geofence zone 16",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "95": {
+      "name": "Geofence zone 17",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "96": {
+      "name": "Geofence zone 18",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "97": {
+      "name": "Geofence zone 19",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "98": {
+      "name": "Geofence zone 20",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "99": {
+      "name": "Geofence zone 21",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "100": {
+      "name": "Program Number",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "101": {
+      "name": "Module ID 8B",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "102": {
+      "name": "Engine Worktime",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "min",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "103": {
+      "name": "Engine Worktime (counted)",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "min",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "104": {
+      "name": "BLE Humidity #2",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%RH",
+      "multiplier": 0.1,
+      "category": "BLE Sensors I/O elements",
+      "description": "Sensor-dependent multiplier in official table; verify the configured sensor format."
+    },
+    "105": {
+      "name": "Total Mileage (counted)",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "106": {
+      "name": "BLE Humidity #3",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%RH",
+      "multiplier": 0.1,
+      "category": "BLE Sensors I/O elements",
+      "description": "Sensor-dependent multiplier in official table; verify the configured sensor format."
+    },
+    "107": {
+      "name": "Fuel Consumed (counted)",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 0.1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "108": {
+      "name": "BLE Humidity #4",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%RH",
+      "multiplier": 0.1,
+      "category": "BLE Sensors I/O elements",
+      "description": "Sensor-dependent multiplier in official table; verify the configured sensor format."
+    },
+    "110": {
+      "name": "Fuel Rate",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "l/h",
+      "multiplier": 0.1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "111": {
+      "name": "AdBlue Level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "112": {
+      "name": "AdBlue Level",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 0.1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "113": {
+      "name": "Battery Level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "114": {
+      "name": "Engine Load",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "115": {
+      "name": "Engine Temperature",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "118": {
+      "name": "Axle 1 Load",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "119": {
+      "name": "Axle 2 Load",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "120": {
+      "name": "Axle 3 Load",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "121": {
+      "name": "Axle 4 Load",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "122": {
+      "name": "Axle 5 Load",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "123": {
+      "name": "Control State Flags",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "124": {
+      "name": "Agricultural Machinery Flags",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "125": {
+      "name": "Harvesting Time",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "min",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "126": {
+      "name": "Area of Harvest",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m^{2}",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "127": {
+      "name": "Mowing Efficiency",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m^{2}/h",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "128": {
+      "name": "Grain Mown Volume",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "129": {
+      "name": "Grain Moisture",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "130": {
+      "name": "Harvesting Drum RPM",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "rpm",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "131": {
+      "name": "Gap Under Harvesting Drum",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "mm",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "132": {
+      "name": "Security State Flags",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "133": {
+      "name": "Tachograph Total Vehicle Distance",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "134": {
+      "name": "Trip Distance",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "135": {
+      "name": "Tachograph Vehicle Speed",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "km/h",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "136": {
+      "name": "Tacho Driver Card Presence",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "137": {
+      "name": "Driver 1 States",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "138": {
+      "name": "Driver 2 States",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "139": {
+      "name": "Driver 1 Continuous Driving Time",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min.",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "140": {
+      "name": "Driver 2 Continuous Driving Time",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min.",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "141": {
+      "name": "Driver 1 Cumulative Break Time",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min.",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "142": {
+      "name": "Driver 2 Cumulative Break Time",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min.",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "143": {
+      "name": "Driver 1 Selected Activity Duration",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min.",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "144": {
+      "name": "Driver 2 Selected Activity Duration",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min.",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "145": {
+      "name": "Driver 1 Cumulative Driving Time",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min.",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "146": {
+      "name": "Driver 2 Cumulative Driving Time",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "min.",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "147": {
+      "name": "Driver 1 ID High",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "148": {
+      "name": "Driver 1 ID Low",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "149": {
+      "name": "Driver 2 ID High",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "150": {
+      "name": "Driver 2 ID Low",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "151": {
+      "name": "Battery Temperature",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "152": {
+      "name": "HV Battery Level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "153": {
+      "name": "Geofence zone 22",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "154": {
+      "name": "Geofence zone 23",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "155": {
+      "name": "Geofence zone 01",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "156": {
+      "name": "Geofence zone 02",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "157": {
+      "name": "Geofence zone 03",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "158": {
+      "name": "Geofence zone 04",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "159": {
+      "name": "Geofence zone 05",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "160": {
+      "name": "DTC Faults",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "161": {
+      "name": "Slope of Arm",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "Degrees °",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "162": {
+      "name": "Rotation of Arm",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "Degrees °",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "163": {
+      "name": "Eject of Arm",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "164": {
+      "name": "Horizontal Distance Arm Vehicle",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "165": {
+      "name": "Height Arm Above Ground",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "166": {
+      "name": "Drill RPM",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "rpm",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "167": {
+      "name": "Amount Of Spread Salt Square Meter",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "g/m^{2}",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "168": {
+      "name": "Battery Voltage",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "V",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "169": {
+      "name": "Amount Of Spread Fine Grained Salt",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "T",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "170": {
+      "name": "Amount Of Coarse Grained Salt",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "T",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "171": {
+      "name": "Amount Of Spread DiMix",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "T",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "172": {
+      "name": "Amount Of Spread Coarse Grained Calcium",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m^{3}",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "173": {
+      "name": "Amount Of Spread Calcium Chloride",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m^{3}",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "174": {
+      "name": "Amount Of Spread Sodium Chloride",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m^{3}",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "175": {
+      "name": "Auto Geofence",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "176": {
+      "name": "Amount Of Spread Magnesium Chloride",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m^{3}",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "177": {
+      "name": "Amount Of Spread Gravel",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "T",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "178": {
+      "name": "Amount Of Spread Sand",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "T",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "179": {
+      "name": "Digital Output 1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "180": {
+      "name": "Digital Output 2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "181": {
+      "name": "GNSS PDOP",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "182": {
+      "name": "GNSS HDOP",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "183": {
+      "name": "Width Pouring Left",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "184": {
+      "name": "Width Pouring Right",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "185": {
+      "name": "Salt Spreader Working Hours",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "h",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "186": {
+      "name": "Distance During Salting",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "187": {
+      "name": "Load Weight",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "188": {
+      "name": "Retarder Load",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "189": {
+      "name": "Cruise Time",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "min",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "190": {
+      "name": "Geofence zone 24",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "191": {
+      "name": "Geofence zone 25",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "192": {
+      "name": "Geofence zone 26",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "193": {
+      "name": "Geofence zone 27",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "194": {
+      "name": "Geofence zone 28",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "195": {
+      "name": "Geofence zone 29",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "196": {
+      "name": "Geofence zone 30",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "197": {
+      "name": "Geofence zone 31",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "198": {
+      "name": "Geofence zone 32",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "199": {
+      "name": "Trip Odometer",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "200": {
+      "name": "Sleep Mode",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "201": {
+      "name": "LLS 1 Fuel Level",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "kvants or ltr",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "202": {
+      "name": "LLS 1 Temperature",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "203": {
+      "name": "LLS 2 Fuel Level",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "kvants or ltr",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "204": {
+      "name": "LLS 2 Temperature",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "205": {
+      "name": "GSM Cell ID",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "206": {
+      "name": "GSM Area Code",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "207": {
+      "name": "RFID",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "208": {
+      "name": "Geofence zone 33",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "209": {
+      "name": "Geofence zone 34",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "210": {
+      "name": "LLS 3 Fuel Level",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kvants or ltr",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "211": {
+      "name": "LLS 3 Temperature",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "212": {
+      "name": "LLS 4 Fuel Level",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "kvants or ltr",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "213": {
+      "name": "LLS 4 Temperature",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "214": {
+      "name": "LLS 5 Fuel Level",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "kvants or ltr",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "215": {
+      "name": "LLS 5 Temperature",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "216": {
+      "name": "Geofence zone 35",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "217": {
+      "name": "Geofence zone 36",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "218": {
+      "name": "Geofence zone 37",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "219": {
+      "name": "Geofence zone 38",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "220": {
+      "name": "Geofence zone 39",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "221": {
+      "name": "Geofence zone 40",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "222": {
+      "name": "Geofence zone 41",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "223": {
+      "name": "Geofence zone 42",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "224": {
+      "name": "Geofence zone 43",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "225": {
+      "name": "Geofence zone 44",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "226": {
+      "name": "Geofence zone 45",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "227": {
+      "name": "Geofence zone 46",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "228": {
+      "name": "Geofence zone 47",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "229": {
+      "name": "Geofence zone 48",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "230": {
+      "name": "Geofence zone 49",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "231": {
+      "name": "Geofence zone 50",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "232": {
+      "name": "CNG Status",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "233": {
+      "name": "CNG Used",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "234": {
+      "name": "CNG Level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "235": {
+      "name": "Oil Level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "236": {
+      "name": "Alarm",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "237": {
+      "name": "Network Type",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "238": {
+      "name": "User ID",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "239": {
+      "name": "Ignition",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "240": {
+      "name": "Movement",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "241": {
+      "name": "Active GSM Operator",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "243": {
+      "name": "Green driving event duration",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "ms",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "246": {
+      "name": "Towing",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "247": {
+      "name": "Crash detection",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "248": {
+      "name": "Immobilizer",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "249": {
+      "name": "Jamming",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "250": {
+      "name": "Trip",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "251": {
+      "name": "Idling",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "252": {
+      "name": "Unplug",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "253": {
+      "name": "Green driving type",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "254": {
+      "name": "Green Driving Value",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "G or rad",
+      "multiplier": 0.01,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "255": {
+      "name": "Over Speeding",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "km/h",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "256": {
+      "name": "VIN",
+      "bytes": "17",
+      "type": "ASCII",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "257": {
+      "name": "Crash trace data",
+      "bytes": "Variable",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "258": {
+      "name": "EcoMaximum",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "259": {
+      "name": "EcoAverage",
+      "bytes": "8",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "260": {
+      "name": "EcoDuration",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "ms",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "263": {
+      "name": "BT Status",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "264": {
+      "name": "Barcode ID",
+      "bytes": "Variable",
+      "type": "ASCII",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "270": {
+      "name": "BLE Fuel Level #1",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "273": {
+      "name": "BLE Fuel Level #2",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "276": {
+      "name": "BLE Fuel Level #3",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "279": {
+      "name": "BLE Fuel Level #4",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "281": {
+      "name": "Fault Codes",
+      "bytes": "variable",
+      "type": "ASCII",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "282": {
+      "name": "Fault Codes",
+      "bytes": "Variable",
+      "type": "-",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "283": {
+      "name": "Driving State",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "284": {
+      "name": "Driving Records",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "285": {
+      "name": "Blood alcohol content",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "303": {
+      "name": "Instant Movement",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "304": {
+      "name": "Vehicles Range On Battery",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "305": {
+      "name": "Vehicles Range On Additional Fuel",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "m",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "306": {
+      "name": "BLE Fuel Frequency #1",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "307": {
+      "name": "BLE Fuel Frequency #2",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "308": {
+      "name": "BLE Fuel Frequency #3",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "309": {
+      "name": "BLE Fuel Frequency #4",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "317": {
+      "name": "Crash event counter",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "318": {
+      "name": "GNSS Jamming",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "325": {
+      "name": "VIN",
+      "bytes": "17",
+      "type": "ASCII",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "327": {
+      "name": "UL202-02 Sensor Fuel level",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "mm",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "329": {
+      "name": "AIN Speed",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "331": {
+      "name": "BLE 1 Custom #1",
+      "bytes": "Variable",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "332": {
+      "name": "BLE 2 Custom #1",
+      "bytes": "Variable",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "333": {
+      "name": "BLE 3 Custom #1",
+      "bytes": "Variable",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "334": {
+      "name": "BLE 4 Custom #1",
+      "bytes": "Variable",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "335": {
+      "name": "BLE Luminosity #1",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "lx",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "336": {
+      "name": "BLE Luminosity #2",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "lx",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "337": {
+      "name": "BLE Luminosity #3",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "lx",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "338": {
+      "name": "BLE Luminosity #4",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "lx",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "380": {
+      "name": "Digital output 3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "381": {
+      "name": "Ground Sense",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "383": {
+      "name": "AXL Calibration Status",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "385": {
+      "name": "Beacon",
+      "bytes": "Variable",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "387": {
+      "name": "ISO6709 Coordinates",
+      "bytes": "34",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "388": {
+      "name": "Module ID 17B",
+      "bytes": "17",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "389": {
+      "name": "OBD OEM Total Mileage",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "OBD OEM elements",
+      "description": ""
+    },
+    "390": {
+      "name": "OBD OEM Fuel Level",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 0.1,
+      "category": "OBD OEM elements",
+      "description": ""
+    },
+    "391": {
+      "name": "Private mode",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "400": {
+      "name": "Distance to Next Service",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "402": {
+      "name": "OEM Distance Until Service",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "OBD OEM elements",
+      "description": ""
+    },
+    "403": {
+      "name": "Driver Name",
+      "bytes": "35",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "404": {
+      "name": "Driver card license type",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "405": {
+      "name": "Driver Gender",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "406": {
+      "name": "Driver Card ID",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "407": {
+      "name": "Driver card expiration date",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "408": {
+      "name": "Driver Card place of issue",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "409": {
+      "name": "Driver Status Event",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "411": {
+      "name": "OEM Battery charge level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD OEM elements",
+      "description": ""
+    },
+    "449": {
+      "name": "Ignition On Counter",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "s",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "450": {
+      "name": "CNG Level Kg",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "Kg",
+      "multiplier": 10.0,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "451": {
+      "name": "BLE RFID #1",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "452": {
+      "name": "BLE RFID #2",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "453": {
+      "name": "BLE RFID #3",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "454": {
+      "name": "BLE RFID #4",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "455": {
+      "name": "BLE Button 1 state #1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "456": {
+      "name": "BLE Button 1 state #2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "457": {
+      "name": "BLE Button 1 state #3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "458": {
+      "name": "BLE Button 1 state #4",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "459": {
+      "name": "BLE Button 2 state #1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "460": {
+      "name": "BLE Button 2 state #2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "461": {
+      "name": "BLE Button 2 state #3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "462": {
+      "name": "BLE Button 2 state #4",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "463": {
+      "name": "BLE 1 Custom #2",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "464": {
+      "name": "BLE 1 Custom #3",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "465": {
+      "name": "BLE 1 Custom #4",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "466": {
+      "name": "BLE 1 Custom #5",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "467": {
+      "name": "BLE 2 Custom #2",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "468": {
+      "name": "BLE 2 Custom #3",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "469": {
+      "name": "BLE 2 Custom #4",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "470": {
+      "name": "BLE 2 Custom #5",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "471": {
+      "name": "BLE 3 Custom #2",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "472": {
+      "name": "BLE 3 Custom #3",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "473": {
+      "name": "BLE 3 Custom #4",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "474": {
+      "name": "BLE 3 Custom #5",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "475": {
+      "name": "BLE 4 Custom #2",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "476": {
+      "name": "BLE 4 Custom #3",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "477": {
+      "name": "BLE 4 Custom #4",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "478": {
+      "name": "BLE 4 Custom #5",
+      "bytes": "4",
+      "type": "UNSIGNED LONG INT",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "483": {
+      "name": "UL202-02 Sensor Status",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "500": {
+      "name": "MSP500 vendor name",
+      "bytes": "40",
+      "type": "ASCII",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "501": {
+      "name": "MSP500 vehicle number",
+      "bytes": "40",
+      "type": "ASCII",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "502": {
+      "name": "MSP500 speed sensor",
+      "bytes": "1",
+      "type": "unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "517": {
+      "name": "Security State Flags P4",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "518": {
+      "name": "Control State Flags P4",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "519": {
+      "name": "Indicator State Flags P4",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "520": {
+      "name": "Agricultural State Flags P4",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "521": {
+      "name": "Utility State Flags P4",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "522": {
+      "name": "Cistern State Flags P4",
+      "bytes": "8",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "540": {
+      "name": "Throttle position group",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "541": {
+      "name": "Commanded Equivalence R",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 0.01,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "542": {
+      "name": "Intake MAP 2 bytes",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kPa",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "543": {
+      "name": "Hybrid System Voltage",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "V",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "544": {
+      "name": "Hybrid System Current",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "A",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "548": {
+      "name": "Advanced BLE Beacon data",
+      "bytes": "1024",
+      "type": "HEX",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "BLE Sensors I/O elements",
+      "description": ""
+    },
+    "622": {
+      "name": "Frequency DIN1",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "Hz",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "623": {
+      "name": "Frequency DIN2",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "Hz",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "636": {
+      "name": "UMTS/LTE Cell ID",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "637": {
+      "name": "Wake Reason",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "652": {
+      "name": "SSF KeyInIgnitionLock",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "653": {
+      "name": "SSF Handbrake Is Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "654": {
+      "name": "SSF Front Left Door Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "655": {
+      "name": "SSF Front Right Door Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "656": {
+      "name": "SSF Rear Left Door Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "657": {
+      "name": "SSF Rear Right Door Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "658": {
+      "name": "SSF Trunk Door Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "659": {
+      "name": "SSF Neutral Gear Active (automatic gear box)",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "660": {
+      "name": "SSF Parking Gear Active (automatic gear box)",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "661": {
+      "name": "SSF Reverse Gear Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "662": {
+      "name": "SSF Car Is Closed",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "755": {
+      "name": "OEM Remaining distance",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "OBD OEM elements",
+      "description": ""
+    },
+    "759": {
+      "name": "Fuel Type",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "855": {
+      "name": "LNG Used",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "856": {
+      "name": "LNG Used (counted)",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "857": {
+      "name": "LNG Level",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "858": {
+      "name": "LNG Level",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "859": {
+      "name": "Distance from need of service",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "860": {
+      "name": "Distance from last service",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "861": {
+      "name": "Time to next service",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "day",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "862": {
+      "name": "Time from need of service",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "day",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "863": {
+      "name": "Time from last serivce",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "day",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "864": {
+      "name": "Distance to next oil service",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "865": {
+      "name": "Time to next oil service",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "day",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "866": {
+      "name": "LVCAN Vehicle Range",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "km",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "867": {
+      "name": "LVCAN Total CNG counted",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "kg",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "898": {
+      "name": "SSF Ignition",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "899": {
+      "name": "SSF Webasto",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "900": {
+      "name": "SSF Engine Working",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "901": {
+      "name": "SSF Standalone Engine",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "902": {
+      "name": "SSF Ready To Drive",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "903": {
+      "name": "SSF Engine Working On CNG",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "904": {
+      "name": "SSF Work Mode",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "905": {
+      "name": "SSF Operator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "906": {
+      "name": "SSF Interlock",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "907": {
+      "name": "SSF Engine Lock Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "908": {
+      "name": "SSF Request To Lock Engine",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "909": {
+      "name": "SSF Roof Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "910": {
+      "name": "SSF Footbrake Is Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "911": {
+      "name": "SSF Clutch Pushed",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "912": {
+      "name": "SSF Hazard Warning Lights",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "913": {
+      "name": "SSF Engine Cover Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "914": {
+      "name": "SSF Charging Wire Plugged",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "915": {
+      "name": "SSF Batttery Charging",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "916": {
+      "name": "SSF Electric Engine State",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "917": {
+      "name": "SSF Car Closed Factory Remote",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "918": {
+      "name": "SSF Factory Alarm Actuated",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "919": {
+      "name": "SSF Factory Alarm Emulated",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "920": {
+      "name": "SSF Signal Close Factory Remote",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "921": {
+      "name": "SSF Signal Open Factory Remote",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "922": {
+      "name": "SSF Rearming Signal",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "923": {
+      "name": "SSF Trunk Door Opened Factory Remote",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "924": {
+      "name": "SSF CAN Module In Sleep",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "925": {
+      "name": "SSF Factory Remote 3x",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "926": {
+      "name": "SSF Factory Armed",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "927": {
+      "name": "SSF Drive Is Active (automatic gear box)",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "928": {
+      "name": "CSF Parking Lights",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "929": {
+      "name": "CSF Dipped Head lights",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "930": {
+      "name": "CSF Full Beam Headlights",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "931": {
+      "name": "CSF Rear Fog Lights",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "932": {
+      "name": "CSF Front Fog Lights",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "933": {
+      "name": "CSF Additional Front Lights",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "934": {
+      "name": "CSF Additional Rear Lights",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "935": {
+      "name": "CSF Light Signal",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "936": {
+      "name": "CSF Air Conditioning",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "937": {
+      "name": "CSF Cruise Control",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "938": {
+      "name": "CSF Automatic Retarder",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "939": {
+      "name": "CSF Manual Retarder",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "940": {
+      "name": "CSF Driver's Seatbelt Fastened",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "941": {
+      "name": "CSF Front Driver's Seatbelt Fastened",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "942": {
+      "name": "CSF Left Driver's Seatbelt Fastened",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "943": {
+      "name": "CSF Right Driver's Seatbelt Fastened",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "944": {
+      "name": "CSF Centre Driver's Seatbelt Fastened",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "945": {
+      "name": "CSF Front Passenger Present",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "946": {
+      "name": "CSF PTO",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "947": {
+      "name": "CSF Front Differential Locked",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "948": {
+      "name": "CSF Rear Differential Locked",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "949": {
+      "name": "CSF Central Differential 4HI Locked",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "950": {
+      "name": "CSF Central Differential 4LO Locked",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "951": {
+      "name": "CSF Trailer Axle 1 Lift Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "952": {
+      "name": "CSF Trailer Axle 2 Lift Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "953": {
+      "name": "ISF Check Engine Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "954": {
+      "name": "ISF ABS Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "955": {
+      "name": "ISF ESP Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "956": {
+      "name": "ISF ESP Turned Off",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "957": {
+      "name": "ISF Stop Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "958": {
+      "name": "ISF Oil Level Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "959": {
+      "name": "ISF Coolant liquid level",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "960": {
+      "name": "ISF Battery Not Charging Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "961": {
+      "name": "ISF Handbrake System Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "962": {
+      "name": "ISF AIRBAG Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "963": {
+      "name": "ISF EPS Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "964": {
+      "name": "ISF Warning Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "965": {
+      "name": "ISF Lights Failure Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "966": {
+      "name": "ISF Low Tire Pressure Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "967": {
+      "name": "ISF Wear Of Brake Pads Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "968": {
+      "name": "ISF Low Fuel Level Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "969": {
+      "name": "ISF Maintenence required Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "970": {
+      "name": "ISF Glow Plug Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "971": {
+      "name": "ISF FAP Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "972": {
+      "name": "ISF EPC (Electronic Power Control) Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "973": {
+      "name": "ISF Clogged Engine Oil Filter Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "974": {
+      "name": "ISF Low Engine Oil Pressure Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "975": {
+      "name": "ISF Too High Engine Oil Temperature Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "976": {
+      "name": "ISF Low Coolant Level Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "977": {
+      "name": "ISF Clogged Hydraulic System Oil filter Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "978": {
+      "name": "ISF Hydraulic System Low Pressure Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "979": {
+      "name": "ISF Hydraulic Oil Low Level Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "980": {
+      "name": "ISF Hydraulic System High Temperature Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "981": {
+      "name": "ISF Oil Overflow In Hydraulic Chamber Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "982": {
+      "name": "ISF Clogged Air Filter Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "983": {
+      "name": "ISF Clogged Fuel Filter Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "984": {
+      "name": "ISF Water in Fuel Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "985": {
+      "name": "ISF Clogged Brake System Filter Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "986": {
+      "name": "ISF Low Washer Fluid Level Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "987": {
+      "name": "ISF Low AdBlue Level Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "988": {
+      "name": "ISF Low Trailer Tyre Pressure Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "989": {
+      "name": "ISF Wear Of Trailer Brake Lining Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "990": {
+      "name": "ISF High Trailer Brake Temperature Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "991": {
+      "name": "ISF Incorrect Trailer Pneumatic Supply Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "992": {
+      "name": "ISF Low CNG Level Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "993": {
+      "name": "ASF Right Joystick Moved Right Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "994": {
+      "name": "ASF Right Joystick Moved Left Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "995": {
+      "name": "ASF Right Joystick Moved Forward Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "996": {
+      "name": "ASF Right Joystick Moved Back Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "997": {
+      "name": "ASF Left Joystick Moved Right Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "998": {
+      "name": "ASF Left Joystick Moved Left Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "999": {
+      "name": "ASF Left Joystick Moved Forward Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1000": {
+      "name": "ASF Left Joystick Moved Back Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1001": {
+      "name": "ASF First Rear hydraulic",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1002": {
+      "name": "ASF Second Rear hydraulic",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1003": {
+      "name": "ASF Third Rear hydraulic",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1004": {
+      "name": "ASF Fourth Rear hydraulic",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1005": {
+      "name": "ASF First Front hydraulic",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1006": {
+      "name": "ASF Second Front hydraulic",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1007": {
+      "name": "ASF Third Front hydraulic",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1008": {
+      "name": "ASF Fourth Front hydraulic",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1009": {
+      "name": "ASF Front Three-point Hitch",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1010": {
+      "name": "ASF Rear Three-point Hitch",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1011": {
+      "name": "ASF Front Power Take-off",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1012": {
+      "name": "ASF Rear Power Take-off",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1013": {
+      "name": "ASF Mowing Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1014": {
+      "name": "ASF Threshing Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1015": {
+      "name": "ASF Grain Release From Hopper",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1016": {
+      "name": "ASF Grain Tank Is 100% Full",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1017": {
+      "name": "ASF Grain Tank Is 70% Full",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1018": {
+      "name": "ASF Grain Tank Is Opened",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1019": {
+      "name": "ASF Unloader Drive",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1020": {
+      "name": "ASF Cleaning Fan Control Turned Off",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1021": {
+      "name": "ASF Threshing Drum Control Turned Off",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1022": {
+      "name": "ASF Straw Walker Is Clogged",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1023": {
+      "name": "ASF Excessive Clearance Under The Threshing Drum",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1024": {
+      "name": "ASF Low Temperature Of Drive System Hydraulics Less Than 5 Grades",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1025": {
+      "name": "ASF High Temperature Of Drive System Hydraulics Greater Than 86 Grades",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1026": {
+      "name": "ASF Ear Auger Speed Below The Norm",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1027": {
+      "name": "ASF Grain Auger Speed Below The Norm",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1028": {
+      "name": "ASF Straw Chooper Speed Below The Norm",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1029": {
+      "name": "ASF Straw Shaker Speed Below The Norm",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1030": {
+      "name": "ASF Feeder Speed Below The Norm",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1031": {
+      "name": "ASF Straw Chopper Switched On",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1032": {
+      "name": "ASF Corn Header Connected",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1033": {
+      "name": "ASF Grain Header Connected",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1034": {
+      "name": "ASF Feeder Reverse Switched On",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1035": {
+      "name": "ASF The Pressure Filter Of The Hydraulic Pump Is Clogged",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1036": {
+      "name": "USF Spreading",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1037": {
+      "name": "USF Pouring Chemicals",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1038": {
+      "name": "USF Conveyor Belt",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1039": {
+      "name": "USF Salt Spreader's Drive Wheel",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1040": {
+      "name": "USF Brushes",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1041": {
+      "name": "USF Vacuum Cleaner",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1042": {
+      "name": "USF Water Supply",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1043": {
+      "name": "USF KarcherOn",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1044": {
+      "name": "USF Liquid pump",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1045": {
+      "name": "USF Unloading From The Hopper",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1046": {
+      "name": "USF Low Salt (Sand) Level In Container Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1047": {
+      "name": "USF Low Water Level in Container Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1048": {
+      "name": "USF Chemicals",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1049": {
+      "name": "USF Compressor",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1050": {
+      "name": "USF Water Valve Is Opened",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1051": {
+      "name": "USF Cabin Moved Up Status Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1052": {
+      "name": "USF Cabin Moved Down Status Active",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1053": {
+      "name": "CiSF Section 1 Presence Of Fluid In The Downpipe",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1054": {
+      "name": "CiSF Section 1 Filled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1055": {
+      "name": "CiSF Section 1 Overfilled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1056": {
+      "name": "CiSF Section 2 Presence Of Fluid In The Downpipe",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1057": {
+      "name": "CiSF Section 2 Filled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1058": {
+      "name": "CiSF Section 2 Overfilled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1059": {
+      "name": "CiSF Section 3 Presence Of Fluid In The Downpipe",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1060": {
+      "name": "CiSF Section 3 Filled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1061": {
+      "name": "CiSF Section 3 Overfilled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1062": {
+      "name": "CiSF Section 4 Presence Of Fluid In The Downpipe",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1063": {
+      "name": "CiSF Section 4 Filled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1064": {
+      "name": "CiSF Section 4 Overfilled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1065": {
+      "name": "CiSF Section 5 Presence Of Fluid In The Downpipe",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1066": {
+      "name": "CiSF Section 5 Filled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1067": {
+      "name": "CiSF Section 5 Overfilled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1068": {
+      "name": "CiSF Section 6 Presence Of Fluid In The Downpipe",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1069": {
+      "name": "CiSF Section 6 Filled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1070": {
+      "name": "CiSF Section 6 Overfilled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1071": {
+      "name": "CiSF Section 7 Presence Of Fluid In The Downpipe",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1072": {
+      "name": "CiSF Section 7 Filled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1073": {
+      "name": "CiSF Section 7 Overfilled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1074": {
+      "name": "CiSF Section 8 Presence Of Fluid In The Downpipe",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1075": {
+      "name": "CiSF Section 8 Filled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1076": {
+      "name": "CiSF Section 8 Overfilled",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1079": {
+      "name": "Total Bale Count",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1080": {
+      "name": "Bale Count",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1081": {
+      "name": "Cut Bale Count",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1082": {
+      "name": "Bale Slices",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1083": {
+      "name": "SSF Engine Working On Dual Fuel",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1084": {
+      "name": "SSF Engine Working On LPG",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1085": {
+      "name": "CSF Trailer Connected",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1086": {
+      "name": "CSF Start Stop System Inactive",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1087": {
+      "name": "ASF Adapter Pressure Filter Sensor",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1088": {
+      "name": "ASF Service 2 Required Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1089": {
+      "name": "ASF Drain Filter Clogged Indicator",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1090": {
+      "name": "ASF Section 1 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1091": {
+      "name": "ASF Section 2 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1092": {
+      "name": "ASF Section 3 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1093": {
+      "name": "ASF Section 4 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1094": {
+      "name": "ASF Section 5 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1095": {
+      "name": "ASF Section 6 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1096": {
+      "name": "ASF Section 7 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1097": {
+      "name": "ASF Section 8 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1098": {
+      "name": "ASF Section 9 Spraying",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1099": {
+      "name": "USF Hydraulics Work Not Permitted",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1100": {
+      "name": "Total LPG Used",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1101": {
+      "name": "Total LPG Used Counted",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1102": {
+      "name": "LPG Level Proc",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1103": {
+      "name": "LPG Level Liters",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "l",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1116": {
+      "name": "LVCAN MaxRoadSpeed",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "km/h",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1117": {
+      "name": "LVCAN ExceededRoadSpeed",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "km/h",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1148": {
+      "name": "Connectivity quality",
+      "bytes": "4",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "1149": {
+      "name": "Current LTE Band",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "1151": {
+      "name": "OEM Battery State Of Health",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "OBD OEM elements",
+      "description": ""
+    },
+    "1152": {
+      "name": "OEM Battery Temperature",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 1,
+      "category": "OBD OEM elements",
+      "description": ""
+    },
+    "1205": {
+      "name": "LVCAN RSF SpeedLimitSign",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1206": {
+      "name": "LVCAN RSF EndOfSpeedLimitSign",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1207": {
+      "name": "LVCAN RSF SpeedExceeded",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1208": {
+      "name": "LVCAN RSF TimeSpeedLimitSign",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1209": {
+      "name": "LVCAN RSF WthrSpeedLimitSign",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1211": {
+      "name": "SSF Front Left Window Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1212": {
+      "name": "SSF Front Right Window Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1213": {
+      "name": "SSF Rear Left Window Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1214": {
+      "name": "SSF Rear Right Window Open",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "CAN adapters elements",
+      "description": ""
+    },
+    "1412": {
+      "name": "Motorcycle Fall Detection",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Eventual I/O elements",
+      "description": ""
+    },
+    "1593": {
+      "name": "Calc Remaining Distance",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "Km",
+      "multiplier": 1.0,
+      "category": "OBD elements",
+      "description": ""
+    },
+    "10800": {
+      "name": "EYE Temperature 1",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.01,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10801": {
+      "name": "EYE Temperature 2",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.01,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10802": {
+      "name": "EYE Temperature 3",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.01,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10803": {
+      "name": "EYE Temperature 4",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.01,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10804": {
+      "name": "EYE Humidity 1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10805": {
+      "name": "EYE Humidity 2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10806": {
+      "name": "EYE Humidity 3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10807": {
+      "name": "EYE Humidity 4",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "%",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10808": {
+      "name": "EYE Magnet 1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10809": {
+      "name": "EYE Magnet 2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10810": {
+      "name": "EYE Magnet 3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10811": {
+      "name": "EYE Magnet 4",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10812": {
+      "name": "EYE Movement 1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10813": {
+      "name": "EYE Movement 2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10814": {
+      "name": "EYE Movement 3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10815": {
+      "name": "EYE Movement 4",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10816": {
+      "name": "EYE Pitch 1",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10817": {
+      "name": "EYE Pitch 2",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10818": {
+      "name": "EYE Pitch 3",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10819": {
+      "name": "EYE Pitch 4",
+      "bytes": "1",
+      "type": "Signed",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10820": {
+      "name": "EYE Low Battery 1",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10821": {
+      "name": "EYE Low Battery 2",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10822": {
+      "name": "EYE Low Battery 3",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10823": {
+      "name": "EYE Low Battery 4",
+      "bytes": "1",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10824": {
+      "name": "EYE Battery Voltage 1",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10825": {
+      "name": "EYE Battery Voltage 2",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10826": {
+      "name": "EYE Battery Voltage 3",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10827": {
+      "name": "EYE Battery Voltage 4",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10832": {
+      "name": "EYE Roll 1",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10833": {
+      "name": "EYE Roll 2",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10834": {
+      "name": "EYE Roll 3",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10835": {
+      "name": "EYE Roll 4",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10836": {
+      "name": "EYE Movement count 1",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10837": {
+      "name": "EYE Movement count 2",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10838": {
+      "name": "EYE Movement count 3",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10839": {
+      "name": "EYE Movement count 4",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10840": {
+      "name": "EYE Magnet count 1",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10841": {
+      "name": "EYE Magnet count 2",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10842": {
+      "name": "EYE Magnet count 3",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "10843": {
+      "name": "EYE Magnet count 4",
+      "bytes": "2",
+      "type": "Unsigned",
+      "unit": "-",
+      "multiplier": 1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    },
+    "13201": {
+      "name": "PCB Temperature",
+      "bytes": "2",
+      "type": "Signed",
+      "unit": "°C",
+      "multiplier": 0.1,
+      "category": "Permanent I/O elements",
+      "description": ""
+    }
+  },
+  "current_source_avl": 640,
+  "legacy_ids_not_reverified": [],
+  "overrides_applied_at": "2026-11-11T12:24:13",
+  "overrides_count": 8,
+  "duplicated_from": "FMC125",
+  "duplicated_at": "2026-11-11T12:24:13"
+}

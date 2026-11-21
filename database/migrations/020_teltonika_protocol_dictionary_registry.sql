@@ -42,7 +42,9 @@ WITH model_seed(model_code, model_name, dictionary_code, sort_order) AS (
         ('FMC150', 'FMC150', 'FMC150', 20),
         ('FMC650', 'FMC650', 'FMC650', 30),
         ('FMB003', 'FMB003', 'FMB003', 40),
-        ('FMC003', 'FMC003', 'FMC003', 50)
+        ('FMC003', 'FMC003', 'FMC003', 50),
+        ('FMB125', 'FMB125', 'FMB125', 60),
+        ('FMC125', 'FMC125', 'FMC125', 70)
 )
 INSERT INTO device_models (
     brand_id, model_code, model_name, vendor, protocol_code, parser_code,
@@ -72,7 +74,9 @@ WITH dictionary_seed(model_code, dictionary_code, dictionary_name, dictionary_fi
         ('FMC150', 'FMC150', 'Teltonika FMC150 AVL dictionary', 'fmc150.json'),
         ('FMC650', 'FMC650', 'Teltonika FMC650 AVL dictionary', 'fmc650.json'),
         ('FMB003', 'FMB003', 'Teltonika FMB003 AVL dictionary', 'fmb003.json'),
-        ('FMC003', 'FMC003', 'Teltonika FMC003 AVL dictionary', 'fmc003.json')
+        ('FMC003', 'FMC003', 'Teltonika FMC003 AVL dictionary', 'fmc003.json'),
+        ('FMB125', 'FMB125', 'Teltonika FMB125 AVL dictionary', 'fmb125.json'),
+        ('FMC125', 'FMC125', 'Teltonika FMC125 AVL dictionary', 'fmc125.json')
 )
 INSERT INTO dictionary_registry (
     device_model_id, dictionary_code, dictionary_name, dictionary_file,

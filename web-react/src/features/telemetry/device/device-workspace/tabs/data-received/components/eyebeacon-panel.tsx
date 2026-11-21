@@ -19,6 +19,7 @@ import type { EyeBeaconCard } from "../types/eyebeacon";
 import { beaconTime, beaconValue, bleAssetCards } from "../utils/eyebeacon-cards";
 
 import { eyeBeaconPresentation } from "../utils/eyebeacon-presentation";
+import { BLE_TABLE_PAGE_SIZES, bleTablePage, receivedBleRows } from "../utils/ble-table-pagination";
 
 
 
@@ -275,23 +276,35 @@ export function BleReceivedTable({ deviceId, live, refreshToken }: Omit<Props, "
 
   const query=useReceivedBle(deviceId,live,refreshToken);
 
-  const rows=query.data?.pages.flatMap(page=>page.beacons).filter(card=>[548,10500].includes(card.source.ioId)) ?? [];
-
-  const uniqueRows=[...new Map(rows.map(card=>[`${card.source.telemetryId}:${card.source.ioId}:${card.source.blockIndex}`,card])).values()];
+  const [page,setPage]=useState(0);
+  const [pageSize,setPageSize]=useState(15);
+  useEffect(()=>setPage(0),[deviceId,pageSize]);
+  const forbidden=axios.isAxiosError(query.error) && [401,403,404].includes(query.error.response?.status ?? 0);
+  const uniqueRows=receivedBleRows(forbidden ? [] : query.data?.pages ?? []);
+  const pagination=bleTablePage(uniqueRows,page,pageSize);
+  const hasMore=!forbidden && Boolean(query.hasNextPage);
+  useEffect(()=>{if(page!==pagination.page)setPage(pagination.page);},[page,pagination.page]);
+  async function nextPage(){
+    const next=pagination.page+1;
+    if(next<pagination.totalPages){setPage(next);return;}
+    if(!hasMore || query.isFetching)return;
+    const result=await query.fetchNextPage();
+    if(!result.isError && receivedBleRows(result.data?.pages ?? []).length>next*pageSize)setPage(next);
+  }
 
   return <section className="mt-3 space-y-2 text-xs" aria-label="Parsed BLE received data">
 
-    <h4 className="font-semibold">Parsed BLE data — IO 548 / 10500</h4>
+    <h4 className="font-semibold">Parsed BLE Data</h4>
 
     {query.isPending?<p role="status">Loading parsed BLE data...</p>:null}
 
     {query.isError?<p role="alert">Parsed BLE data could not be loaded. Check the active session and backend.</p>:null}
 
-    <div className="overflow-x-auto"><table className="w-full text-left">
+    <div className="dw-log-table"><table className="w-full text-left">
 
       <thead><tr>{["Telemetry / timestamp","AVL ID","Type / profile","Beacon ID / Instance","MAC Address","RSSI","Estimated Distance","Temperature","Humidity","Movement / counter","Pitch / roll","Battery","Status"].map(label=><th key={label} className="p-2">{label}</th>)}</tr></thead>
 
-      <tbody>{uniqueRows.map(card=>{
+      <tbody>{pagination.rows.map(card=>{
 
         const m=card.measurement,sensor=m.sensorData,display=eyeBeaconPresentation(card);
 
@@ -333,7 +346,17 @@ export function BleReceivedTable({ deviceId, live, refreshToken }: Omit<Props, "
 
     {!query.isPending && !query.isError && !uniqueRows.length?<p>No IO 548 / 10500 data received.</p>:null}
 
-    {query.hasNextPage?<Button size="sm" variant="outline" disabled={query.isFetching} onClick={()=>void query.fetchNextPage()}>Load older BLE data</Button>:null}
+    <footer className="dw-ble-table-footer">
+      <span>{uniqueRows.length?`Showing ${pagination.page*pageSize+1}–${pagination.page*pageSize+pagination.rows.length} of ${uniqueRows.length}${hasMore?"+":""} rows`:"Showing 0 rows"}</span>
+      <div className="dw-log-pagination" aria-label="Parsed BLE Data pagination">
+        <label>Rows <select aria-label="Parsed BLE rows per page" value={pageSize} disabled={query.isFetchingNextPage} onChange={event=>{setPageSize(Number(event.target.value));setPage(0);}}>{BLE_TABLE_PAGE_SIZES.map(size=><option key={size} value={size}>{size}</option>)}</select></label>
+        <button type="button" disabled={pagination.page===0 || query.isFetchingNextPage} onClick={()=>setPage(0)} title="First page">1</button>
+        <button type="button" disabled={pagination.page===0 || query.isFetchingNextPage} onClick={()=>setPage(pagination.page-1)} aria-label="Previous BLE page">‹</button>
+        <strong>{pagination.totalPages?`Page ${pagination.page+1} of ${pagination.totalPages}${hasMore?"+":""}`:"Page 0 of 0"}</strong>
+        <button type="button" disabled={query.isFetchingNextPage || (pagination.page+1>=pagination.totalPages && (!hasMore || query.isFetching))} onClick={()=>void nextPage()} aria-label="Next BLE page">›</button>
+        {!hasMore?<button type="button" disabled={pagination.totalPages<=1 || pagination.page+1>=pagination.totalPages || query.isFetchingNextPage} onClick={()=>setPage(pagination.totalPages-1)} title="Last page">{pagination.totalPages}</button>:null}
+      </div>
+    </footer>
 
   </section>;
 

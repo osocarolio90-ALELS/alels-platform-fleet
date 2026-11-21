@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 
 public class DictionaryImportHistoryRepository {
 
-    private static final int MAPPING_SCHEMA_VERSION = 2;
+    private static final int MAPPING_SCHEMA_VERSION = 3;
 
     private DictionaryImportHistoryRepository() {
     }

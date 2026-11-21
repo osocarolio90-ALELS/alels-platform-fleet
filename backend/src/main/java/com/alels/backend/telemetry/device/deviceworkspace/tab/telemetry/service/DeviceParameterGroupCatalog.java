@@ -13,6 +13,10 @@ final class DeviceParameterGroupCatalog {
             "BLE Sensors I/O elements", "CAN I/O standard elements",
             "CAN I/O extended elements", "TACHO AVL ID"
     );
+    private static final List<String> SERIES_125 = List.of(
+            "Permanent I/O elements", "Eventual I/O elements", "OBD elements",
+            "OBD OEM elements", "BLE Sensors I/O elements", "CAN adapters elements"
+    );
     private static final List<String> SERIES_650 = List.of(
             "Permanent I/O elements", "FMS elements", "CAN adapters elements",
             "Eventual I/O elements", "Manual CAN elements", "Tachograph data elements",
@@ -28,6 +32,7 @@ final class DeviceParameterGroupCatalog {
         return switch (series) {
             case "003" -> SERIES_003;
             case "150" -> SERIES_150;
+            case "125" -> SERIES_125;
             default -> SERIES_650;
         };
     }
@@ -58,6 +63,11 @@ final class DeviceParameterGroupCatalog {
             if (value.contains("CAN")) return "CAN I/O standard elements";
             if (value.contains("OBD")) return "OBD elements";
         }
+        if ("125".equals(series)) {
+            if (value.contains("OBD OEM")) return "OBD OEM elements";
+            if (value.contains("OBD")) return "OBD elements";
+            if (value.contains("CAN")) return "CAN adapters elements";
+        }
         if ("650".equals(series)) {
             if (value.contains("APACHE")) return "Apache Thermograph";
             if (value.contains("TOUCHPRINT")) return "TK Touchprint IO";
@@ -82,6 +92,7 @@ final class DeviceParameterGroupCatalog {
         String identity = ((model == null ? "" : model) + " " + (dictionaryCode == null ? "" : dictionaryCode)).toUpperCase(Locale.ROOT);
         if (identity.contains("003")) return "003";
         if (identity.contains("150")) return "150";
+        if (identity.contains("125")) return "125";
         return "650"; // FMC650 and ALELS Hub share the same AVL ID contract.
     }
 }

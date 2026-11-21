@@ -21,7 +21,8 @@ OVERRIDE_PATH = BASE_DIR / "overrides.json"
 
 
 REQUIRED_TESTS = {
-    "16": {"raw": 1000, "expected": 1000, "unit": ""},
+    "68": {"raw": 51, "expected": 0.051, "unit": "A"},
+    "16": {"raw": 1000, "expected": 1000, "unit": "m"},
     "66": {"raw": 13870, "expected": 13.87, "unit": "V"},
     "67": {"raw": 3700, "expected": 3.7, "unit": "V"},
     "83": {"raw": 15, "expected": 1.5, "unit": "l"},

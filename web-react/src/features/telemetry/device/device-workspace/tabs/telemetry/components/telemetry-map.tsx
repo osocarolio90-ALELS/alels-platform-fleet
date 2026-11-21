@@ -401,10 +401,10 @@ function MapSync({
   useEffect(() => {
     const zoomChanged = lastZoomRef.current !== zoom;
     const followActivated = follow && !lastFollowRef.current;
-    if (follow && (zoomChanged || followActivated)) {
+    if (zoomChanged || followActivated) {
       const targetZoom = zoomChanged ? zoom : map.getZoom();
       map.stop();
-      map.setView(visibleCameraCenter(map, center, viewportPadding, targetZoom), targetZoom, { animate: true });
+      map.setView(follow ? visibleCameraCenter(map, center, viewportPadding, targetZoom) : map.getCenter(), targetZoom, { animate: true });
       lastFollowAtRef.current = performance.now();
     }
     lastZoomRef.current = zoom;

@@ -14,6 +14,7 @@ import { TripSelectionList } from "../components/trip-selection-list";
 import { TripFullscreenInstruments } from "../components/trip-fullscreen-instruments";
 import { TRIP_ROUTE_MAP_PROVIDER } from "../config/trip-route-map-provider";
 import { exportTripHistory } from "../utils/trip-log-export";
+import { journeyCards, journeyPlaybackPoints } from "../utils/trip-journeys";
 import { useTripPlayback } from "../hooks/use-trip-playback";
 import type { TripEvent, TripInstrumentSourceMap, TripParameter, TripPlaybackTelemetryRow, TripPoint, TripSummary } from "../types/device-workspace-trip-route";
 import "../trip-route.css";
@@ -52,7 +53,7 @@ export function TripRouteWorkspaceTab({ deviceId, imei, vehicleType, refreshToke
     enabled: deviceId > 0,
     refetchInterval: () => playbackRunningRef.current ? false : 15_000,
   });
-  const trips = listQuery.data?.trips || [];
+  const trips = useMemo(() => journeyCards(listQuery.data), [listQuery.data]);
 
   useEffect(() => {
     if (!trips.length) {
@@ -170,7 +171,7 @@ export function TripRouteWorkspaceTab({ deviceId, imei, vehicleType, refreshToke
     [selectedRoutePoints],
   );
   const playbackPoints = useMemo<PlaybackPoint[]>(
-    () => selectedRoutePoints.flatMap((route, routeIndex) => route.map(point => ({ routeIndex, point }))),
+    () => journeyPlaybackPoints(selectedRoutePoints),
     [selectedRoutePoints],
   );
   const playbackKey = selectedSegments.map(segment => segment.id).join("|");
@@ -314,7 +315,7 @@ export function TripRouteWorkspaceTab({ deviceId, imei, vehicleType, refreshToke
       <button type="button" onClick={() => void exportTrips()}><Download/>Export</button>
     </header>
     {validationError ? <div className="dw-trip-error" role="alert">{validationError}</div> : null}
-    {listQuery.isError ? <div className="dw-trip-error" role="alert">Trip history could not be loaded. Check the backend service and retry.</div> : null}
+    {listQuery.isError || (listQuery.data && !Array.isArray(listQuery.data.journeys)) ? <div className="dw-trip-error" role="alert">Trip history could not be loaded. Check the backend service and retry.</div> : null}
     <div className={`dw-trip-body ${tripsVisible ? "" : "trips-hidden"}`}>
       <TripSelectionList trips={filtered} loading={listQuery.isLoading} selectedId={selectedId} checkedTripIds={checkedTripIds}
         allChecked={allFilteredChecked} visible={tripsVisible} onToggleAll={toggleAllVisible} onSelect={selectTrip}

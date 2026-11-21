@@ -36,22 +36,21 @@ public final class TelemetryNumericNormalizer {
             return value;
         }
         if (value instanceof BigDecimal decimal) {
-            BigDecimal rounded = decimal.setScale(SCALE, RoundingMode.HALF_UP);
-            if (rounded.stripTrailingZeros().scale() <= 0) {
-                try { return rounded.longValueExact(); } catch (ArithmeticException ignored) { return rounded.stripTrailingZeros(); }
+            BigDecimal precise = decimal;
+            if (precise.stripTrailingZeros().scale() <= 0) {
+                try { return precise.longValueExact(); } catch (ArithmeticException ignored) { return precise.stripTrailingZeros(); }
             }
-            return rounded.doubleValue();
+            return precise.doubleValue();
         }
         if (value instanceof Float || value instanceof Double) {
             double number = ((Number) value).doubleValue();
             if (!Double.isFinite(number)) {
                 return value;
             }
-            double rounded = round(number);
-            if (Math.rint(rounded) == rounded && rounded >= Long.MIN_VALUE && rounded <= Long.MAX_VALUE) {
-                return (long) rounded;
+            if (Math.rint(number) == number && number >= Long.MIN_VALUE && number <= Long.MAX_VALUE) {
+                return (long) number;
             }
-            return rounded;
+            return number;
         }
         return value;
     }

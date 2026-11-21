@@ -34,5 +34,20 @@
     "unit": "-",
     "multiplier": 1,
     "category": "Permanent I/O elements"
+  },
+  "16": {
+    "name": "Total Odometer",
+    "unit": "m",
+    "multiplier": 1,
+    "category": "Permanent I/O elements",
+    "description": "Official description: Total Odometer value in meters; unit column is unspecified."
+  },
+  "68": {
+    "name": "Battery Current",
+    "bytes": "2",
+    "type": "Unsigned",
+    "unit": "A",
+    "multiplier": 0.001,
+    "category": "Permanent I/O elements"
   }
 }

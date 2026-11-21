@@ -70,11 +70,11 @@
 }
 
 .legacy-sidebar *,
-.legacy-topbar *,
+.legacy-topbar :not([data-ui-profile-menu], [data-ui-profile-menu] *),
 .theme-light .legacy-sidebar *,
-.theme-light .legacy-topbar *,
+.theme-light .legacy-topbar :not([data-ui-profile-menu], [data-ui-profile-menu] *),
 .theme-dark .legacy-sidebar *,
-.theme-dark .legacy-topbar * {
+.theme-dark .legacy-topbar :not([data-ui-profile-menu], [data-ui-profile-menu] *) {
   color: #ffffff !important;
 }
 
@@ -91,7 +91,7 @@
   stroke: #ffffff !important;
 }
 
-.legacy-topbar button,
+.legacy-topbar button:not(.alels-profile-action),
 .legacy-topbar .legacy-icon-btn,
 .legacy-topbar .legacy-logout-btn,
 .legacy-topbar > div:first-child,
@@ -106,6 +106,14 @@
 .legacy-topbar .legacy-icon-btn *,
 .legacy-topbar .legacy-logout-btn * {
   color: #ffffff !important;
+}
+
+.legacy-topbar .alels-profile-action {
+  color: #ffffff;
+  background-color: var(--alels-shell-bg-color);
+  background-image: var(--alels-shell-bg-image);
+  background-size: cover;
+  background-position: center top;
 }
 
 /* =========================================================

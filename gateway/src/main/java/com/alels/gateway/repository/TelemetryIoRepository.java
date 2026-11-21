@@ -8,8 +8,8 @@ import com.alels.gateway.config.DatabaseConfig;
 import com.alels.gateway.dictionary.AvlDefinition;
 import com.alels.gateway.dictionary.DeviceDictionary;
 import com.alels.gateway.dictionary.DeviceDictionaryLoader;
+import com.alels.gateway.dictionary.AvlValueConverter;
 import com.alels.gateway.model.TelemetryData;
-import com.alels.gateway.util.TelemetryNumericNormalizer;
 
 public class TelemetryIoRepository {
 
@@ -53,9 +53,10 @@ public class TelemetryIoRepository {
             String unit = definition != null ? definition.getUnit() : null;
             double multiplier = definition != null ? definition.getMultiplier() : 1.0;
 
-            Double numericValue = TelemetryNumericNormalizer.round(toDouble(rawValue));
+            Double interpreted = AvlValueConverter.numericValue(rawValue, definition);
+            Double numericValue = interpreted;
             Double realValue = numericValue != null
-                    ? TelemetryNumericNormalizer.round(toDouble(rawValue) * multiplier)
+                    ? AvlValueConverter.scale(interpreted, multiplier, 0)
                     : null;
 
             boolean isEvent = false;
@@ -190,19 +191,4 @@ public class TelemetryIoRepository {
         }
     }
 
-    private static Double toDouble(Object value) {
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Number number) {
-            return number.doubleValue();
-        }
-
-        try {
-            return Double.parseDouble(String.valueOf(value));
-        } catch (Exception e) {
-            return null;
-        }
-    }
 }

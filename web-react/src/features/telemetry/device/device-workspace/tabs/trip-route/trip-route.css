@@ -79,3 +79,5 @@
 
 /* Keep the table footer/pagination on the same lower boundary as the Trips & Stops column. */
 .dw-trip-log{display:grid;grid-template-rows:auto auto auto;min-height:0}
+
+.dw-trip-idle-details{display:grid;gap:.4rem;border-top:1px solid var(--trip-line);padding-top:.45rem}.dw-trip-idle-item{display:grid;gap:.25rem;border:1px solid var(--trip-line);border-radius:.3rem;background:var(--trip-soft);padding:.45rem}.dw-trip-idle-item>strong{font-size:.6rem}.dw-trip-idle-item>span:not(.dw-trip-idle-note){display:flex;justify-content:space-between;gap:.4rem;font-size:.55rem}.dw-trip-idle-item b{color:var(--trip-muted);font-weight:500}.dw-trip-idle-item time{text-align:right}.dw-trip-idle-note{font-size:.53rem;line-height:1.4;color:var(--trip-muted)}

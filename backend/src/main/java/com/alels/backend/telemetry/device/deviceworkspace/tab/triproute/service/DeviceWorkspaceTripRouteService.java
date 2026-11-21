@@ -34,6 +34,7 @@ import com.alels.backend.telemetry.device.deviceworkspace.tab.triproute.dto.Devi
 import com.alels.backend.telemetry.device.deviceworkspace.tab.triproute.dto.DeviceWorkspaceTripRouteDtos.SelectedRoutesResponse;
 import com.alels.backend.telemetry.device.deviceworkspace.tab.triproute.dto.DeviceWorkspaceTripRouteDtos.SelectedEventsRequest;
 import com.alels.backend.telemetry.device.deviceworkspace.tab.triproute.dto.DeviceWorkspaceTripRouteDtos.TripSummary;
+import com.alels.backend.telemetry.device.deviceworkspace.tab.triproute.dto.DeviceWorkspaceTripRouteDtos.TripJourney;
 import com.alels.backend.telemetry.device.deviceworkspace.tab.triproute.dto.DeviceWorkspaceTripRouteDtos.SelectedLogsRequest;
 import com.alels.backend.telemetry.device.deviceworkspace.tab.triproute.dto.DeviceWorkspaceTripRouteDtos.SelectedTimeRange;
 import com.alels.backend.telemetry.device.deviceworkspace.tab.triproute.dto.DeviceWorkspaceTripRouteDtos.SelectedDeviceLogPage;
@@ -79,11 +80,27 @@ public class DeviceWorkspaceTripRouteService {
         InstrumentSourceProfile sourceProfile = effectiveSourceProfile(device);
         repository.scanPoints(device.imei(), range.from(), range.to(), sourceProfile, accumulator::accept);
         List<TripSummary> trips = accumulator.finish();
+        List<TripJourney> journeys = accumulator.journeys.summaries;
+        List<TripSummary> summaries = new ArrayList<>(trips);
+        for (TripJourney journey : journeys) {
+            summaries.add(journey.trip());
+            summaries.addAll(journey.idleDetails());
+        }
+        summaries = withOperationCosts(withAssignmentLabels(device.imei(), range, summaries),
+                repository.vehicleEnergyCostProfile(deviceId, device.companyId()).orElse(null));
+        trips = new ArrayList<>(summaries.subList(0, trips.size()));
+        int cursor = trips.size();
+        List<TripJourney> enrichedJourneys = new ArrayList<>();
+        for (TripJourney journey : journeys) {
+            TripSummary summary = summaries.get(cursor++);
+            int idleCount = journey.idleDetails().size();
+            enrichedJourneys.add(new TripJourney(summary, List.copyOf(summaries.subList(cursor, cursor + idleCount))));
+            cursor += idleCount;
+        }
         Collections.reverse(trips);
-        trips = withAssignmentLabels(device.imei(), range, trips);
-        trips = withOperationCosts(trips, repository.vehicleEnergyCostProfile(deviceId, device.companyId()).orElse(null));
+        Collections.reverse(enrichedJourneys);
         // P1: Trip list is summary-only. Route geometry is loaded only for checked Trip/Idle/Stop ranges.
-        return new TripListResponse(trips, List.of(), repository.vehicleEnergyGroup(deviceId, device.companyId()));
+        return new TripListResponse(trips, List.of(), repository.vehicleEnergyGroup(deviceId, device.companyId()), enrichedJourneys);
     }
 
     public TripDetailResponse detail(JwtUserContext user, Long deviceId, String fromValue, String toValue) {
@@ -326,9 +343,9 @@ public class DeviceWorkspaceTripRouteService {
     @Transactional
     public DeleteDeviceHistoryResponse deleteAllHistory(JwtUserContext user, Long deviceId,
                                                          DeleteDeviceHistoryRequest request) {
-        if (user == null || !("SUPERADMIN".equals(user.normalizedRole()) || "ADMIN".equals(user.normalizedRole()))) {
+        if (user == null || !("SUPERADMIN".equals(user.normalizedRole()) || "OWNER".equals(user.normalizedRole()))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN,
-                    "Only SUPERADMIN and ADMIN can permanently delete device history.");
+                    "Only SUPERADMIN and OWNER can permanently delete device history.");
         }
         DeviceAccess device = scopedDevice(user, deviceId);
         String confirmation = request == null ? null : request.imeiConfirmation();
@@ -449,6 +466,7 @@ public class DeviceWorkspaceTripRouteService {
 
     private final class TripListAccumulator {
         private final List<TripSummary> segments = new ArrayList<>();
+        private final JourneyAccumulator journeys = new JourneyAccumulator();
         private final VehicleStateTimeline stateTimeline = new VehicleStateTimeline();
         private final List<TelemetryPoint> unresolvedPrefix = new ArrayList<>();
         private SegmentAccumulator current;
@@ -460,6 +478,7 @@ public class DeviceWorkspaceTripRouteService {
                     && Duration.between(previous.occurredAt(), point.occurredAt()).compareTo(MAX_PACKET_GAP) > 0;
             if (gap) {
                 flush(false);
+                journeys.flush(false);
                 current = null;
                 currentType = null;
                 unresolvedPrefix.clear();
@@ -472,7 +491,10 @@ public class DeviceWorkspaceTripRouteService {
                 // history contain insufficient evidence. Hold only the initial unresolved rows;
                 // once a valid state arrives they inherit that nearest chronological state.
                 if (current == null) unresolvedPrefix.add(point);
-                else current.add(point);
+                else {
+                    current.add(point);
+                    journeys.accept(point, currentType);
+                }
                 previous = point;
                 return;
             }
@@ -480,7 +502,10 @@ public class DeviceWorkspaceTripRouteService {
             if (current == null) {
                 current = new SegmentAccumulator();
                 currentType = pointType;
-                for (TelemetryPoint pending : unresolvedPrefix) current.add(pending);
+                for (TelemetryPoint pending : unresolvedPrefix) {
+                    current.add(pending);
+                    journeys.accept(pending, pointType);
+                }
                 unresolvedPrefix.clear();
             } else if (!currentType.equals(pointType)) {
                 flush(false);
@@ -488,6 +513,7 @@ public class DeviceWorkspaceTripRouteService {
                 currentType = pointType;
             }
             current.add(point);
+            journeys.accept(point, pointType);
             previous = point;
         }
 
@@ -496,6 +522,7 @@ public class DeviceWorkspaceTripRouteService {
                     && !previous.occurredAt().isAfter(Instant.now())
                     && Duration.between(previous.occurredAt(), Instant.now()).compareTo(MAX_PACKET_GAP) <= 0;
             flush(latestPacketIsCurrent);
+            journeys.flush(latestPacketIsCurrent);
             return new ArrayList<>(segments);
         }
 
@@ -503,6 +530,50 @@ public class DeviceWorkspaceTripRouteService {
             if (current != null && current.count() > 0) {
                 segments.add(current.summary(currentType, inProgress));
             }
+        }
+    }
+
+    /** Engine-on journeys contain every moving/idle interval, separated by STOP or a validated packet gap. */
+    private final class JourneyAccumulator {
+        private final List<TripJourney> summaries = new ArrayList<>();
+        private final List<TripSummary> idleDetails = new ArrayList<>();
+        private SegmentAccumulator current;
+        private SegmentAccumulator idle;
+        private String type;
+
+        void accept(TelemetryPoint point, String state) {
+            String nextType = "STOP".equals(state) ? "STOP" : "TRIP";
+            if (current != null && !nextType.equals(type)) {
+                // A transition sample closes the preceding interval and starts the next one.
+                // Its counter delta is charged exactly once; no extrapolation across offline gaps.
+                current.add(point);
+                closeIdle(point, false);
+                flush(false);
+            }
+            if (current == null) {
+                current = new SegmentAccumulator();
+                type = nextType;
+            }
+            if (!"IDLE".equals(state)) closeIdle(point, false);
+            else if (idle == null) idle = new SegmentAccumulator();
+            current.add(point);
+            if (idle != null) idle.add(point);
+        }
+
+        private void closeIdle(TelemetryPoint boundary, boolean inProgress) {
+            if (idle == null) return;
+            if (boundary != null) idle.add(boundary);
+            idleDetails.add(idle.summary("IDLE", inProgress));
+            idle = null;
+        }
+
+        void flush(boolean inProgress) {
+            if (current == null) return;
+            closeIdle(null, inProgress);
+            summaries.add(new TripJourney(current.summary(type, inProgress), List.copyOf(idleDetails)));
+            current = null;
+            type = null;
+            idleDetails.clear();
         }
     }
 

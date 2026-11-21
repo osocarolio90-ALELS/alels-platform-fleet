@@ -89,7 +89,7 @@ public class TelemetryNormalizedRepository {
             if (booleanValue != null) stmt.setBoolean(12, booleanValue);
             else stmt.setObject(12, null);
 
-            stmt.setString(13, fieldInfo.getTargetUnit() != null ? fieldInfo.getTargetUnit() : fieldInfo.getUnit());
+            stmt.setString(13, fieldInfo.getTargetUnit());
             stmt.setString(14, sourceProtocol);
             stmt.setString(15, fieldInfo.getSourceIoId());
 

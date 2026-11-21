@@ -94,6 +94,8 @@ export function AssetWastedPage() {
 
           {isError ? <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">Wasted Asset API belum tersedia atau backend belum berjalan.</div> : null}
 
+          {permanentDeleteMutation.isError ? <div role="alert" className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">{permanentDeleteMutation.error instanceof Error ? permanentDeleteMutation.error.message : "Permanent delete failed."}</div> : null}
+
           <DataTable
             data={data}
             columns={columns}

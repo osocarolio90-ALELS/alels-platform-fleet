@@ -24,7 +24,7 @@ class TelemetryNumericNormalizerTest {
         assertEquals(-6.2111383, message.latitude);
         assertEquals(107.0097783, message.longitude);
         assertEquals(0.86, message.hdop);
-        assertEquals(12.46, ((Number) message.ioData.get("voltage")).doubleValue());
+        assertEquals(12.457, ((Number) message.ioData.get("voltage")).doubleValue());
         assertEquals(1500, message.ioData.get("rpm"));
     }
 }

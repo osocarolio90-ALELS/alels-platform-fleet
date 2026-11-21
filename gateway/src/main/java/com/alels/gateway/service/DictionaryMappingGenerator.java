@@ -33,9 +33,27 @@ public class DictionaryMappingGenerator {
                     ? upsertDictionaryMetadata(deviceModelId, sourceProtocol, dictionaryCode, avl)
                     : upsertNormalizedMapping(deviceModelId, sourceProtocol, dictionaryCode, avl, fieldCode);
 
-            if (persisted) imported++;
+            if (persisted) {
+                deactivateObsoleteMapping(deviceModelId, sourceProtocol, dictionaryCode, avl.getAvlId(), fieldCode);
+                imported++;
+            }
         }
         return imported;
+    }
+
+    private static void deactivateObsoleteMapping(Long modelId, String protocol, String dictionaryCode, String ioId, String fieldCode) {
+        String sql = """
+                UPDATE device_io_mappings SET status='INACTIVE'
+                WHERE device_model_id=? AND source_protocol=? AND dictionary_code=? AND source_io_id=?
+                  AND mapping_source='AUTO_IMPORT' AND normalized_field_id IS NOT NULL
+                  AND COALESCE(field_code,'')<>?
+                """;
+        try (Connection connection=DatabaseConfig.getConnection(); PreparedStatement statement=connection.prepareStatement(sql)) {
+            statement.setLong(1,modelId);statement.setString(2,protocol);statement.setString(3,dictionaryCode);
+            statement.setString(4,ioId);statement.setString(5,fieldCode==null?"":fieldCode);statement.executeUpdate();
+        } catch(Exception failure) {
+            throw new IllegalStateException("Cannot retire obsolete AVL mapping "+dictionaryCode+"/"+ioId,failure);
+        }
     }
 
     private static boolean upsertNormalizedMapping(
@@ -64,7 +82,7 @@ public class DictionaryMappingGenerator {
                     category
                 )
                 SELECT
-                    ?, ?, ?, nf.id, nf.field_code, ?, ?, nf.unit, ?, 0, ?,
+                    ?, ?, ?, nf.id, nf.field_code, ?, ?, NULLIF(NULLIF(?, ''), '-'), ?, 0, ?,
                     'ACTIVE', 'AUTO_IMPORT', ?, ?
                 FROM normalized_fields nf
                 WHERE nf.field_code = ?
@@ -92,11 +110,14 @@ public class DictionaryMappingGenerator {
             ps.setString(3, avl.getAvlId());
             ps.setString(4, avl.getName());
             ps.setString(5, avl.getUnit());
-            ps.setDouble(6, avl.getMultiplier() != null ? avl.getMultiplier() : 1.0);
-            ps.setString(7, resolveValueType(avl));
-            ps.setString(8, dictionaryCode);
-            ps.setString(9, avl.getCategory());
-            ps.setString(10, fieldCode);
+            // The dictionary multiplier produces the documented source unit, not nf.unit.
+            // Fuel Level can be liters on FMX125 and percent on FMC650.
+            ps.setString(6, avl.getUnit());
+            ps.setDouble(7, avl.getMultiplier() != null ? avl.getMultiplier() : 1.0);
+            ps.setString(8, resolveValueType(avl));
+            ps.setString(9, dictionaryCode);
+            ps.setString(10, avl.getCategory());
+            ps.setString(11, fieldCode);
             return ps.executeUpdate() > 0;
         } catch (Exception e) {
             throw mappingError(dictionaryCode, avl, e);

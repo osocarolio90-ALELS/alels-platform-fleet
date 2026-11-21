@@ -5,6 +5,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import com.alels.gateway.model.DeviceModelInfo;
 import com.alels.gateway.repository.DeviceModelResolverRepository;
+import com.alels.gateway.admission.service.DeviceAdmissionRegistry;
 
 public class DeviceModelResolver {
 
@@ -31,7 +32,10 @@ public class DeviceModelResolver {
         DeviceModelInfo cached =
                 cache.get(normalizedImei);
 
-        if (cached != null) {
+        // The admission snapshot already refreshes the registered dictionary for each IMEI.
+        // Do not keep the previous model's normalization mappings after a model edit.
+        if (cached != null && matchesRegisteredDictionary(cached,
+                DeviceAdmissionRegistry.dictionaryCode(normalizedImei))) {
             return cached;
         }
 
@@ -114,5 +118,10 @@ public class DeviceModelResolver {
         if (imei != null) {
             cache.remove(imei.trim());
         }
+    }
+
+    static boolean matchesRegisteredDictionary(DeviceModelInfo model, String registeredDictionary) {
+        return registeredDictionary == null || registeredDictionary.isBlank()
+                || registeredDictionary.equalsIgnoreCase(model.getDictionaryCode());
     }
 }

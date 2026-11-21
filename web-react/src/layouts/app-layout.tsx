@@ -272,21 +272,21 @@ export function AppLayout() {
                 <img src={user?.profilePhotoUrl || "/assets/logokecil.png"} alt="User" className="h-full w-full rounded-full object-cover" />
               </button>
               {profileOpen ? (
-                <div className="absolute right-0 mt-2 w-72 rounded-xl border border-white/10 bg-[#0b1220] p-3 shadow-2xl">
-                  <div className="border-b border-white/10 pb-3">
-                    <p className="text-xs uppercase tracking-[0.12em] text-slate-400">{t(language, "company")}</p>
-                    <p className="truncate text-sm font-bold text-white">{currentCompanyName}</p>
-                    <p className="mt-2 text-xs uppercase tracking-[0.12em] text-slate-400">{t(language, "role")}</p>
-                    <p className="truncate text-sm font-bold text-white">{(user?.role || "-").toUpperCase()}</p>
-                    <p className="mt-2 text-xs uppercase tracking-[0.12em] text-slate-400">{t(language, "username")}</p>
-                    <p className="truncate text-sm font-bold text-white">{user?.username || user?.fullName || "-"}</p>
-                    <p className="mt-2 text-xs uppercase tracking-[0.12em] text-slate-400">{t(language, "userEmail")}</p>
-                    <p className="truncate text-sm font-bold text-white">{user?.email || "-"}</p>
+                <div data-ui-profile-menu className="absolute right-0 z-50 mt-2 w-72 rounded-xl border border-border bg-[hsl(var(--popover))] text-[hsl(var(--popover-foreground))] p-3 shadow-2xl">
+                  <div className="border-b border-border pb-3">
+                    <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t(language, "company")}</p>
+                    <p className="truncate text-sm font-bold text-[hsl(var(--popover-foreground))]">{currentCompanyName}</p>
+                    <p className="mt-2 text-xs uppercase tracking-[0.12em] text-muted-foreground">{t(language, "role")}</p>
+                    <p className="truncate text-sm font-bold text-[hsl(var(--popover-foreground))]">{(user?.role || "-").toUpperCase()}</p>
+                    <p className="mt-2 text-xs uppercase tracking-[0.12em] text-muted-foreground">{t(language, "username")}</p>
+                    <p className="truncate text-sm font-bold text-[hsl(var(--popover-foreground))]">{user?.username || user?.fullName || "-"}</p>
+                    <p className="mt-2 text-xs uppercase tracking-[0.12em] text-muted-foreground">{t(language, "userEmail")}</p>
+                    <p className="truncate text-sm font-bold text-[hsl(var(--popover-foreground))]">{user?.email || "-"}</p>
                   </div>
-                  <button className="mt-3 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-100 hover:bg-white/10" type="button" onClick={() => { setProfileOpen(false); navigate("/user/profile"); }}>
+                  <button data-ui-button className="alels-profile-action mt-3 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#ffffff]" type="button" onClick={() => { setProfileOpen(false); navigate("/user/profile"); }}>
                     <Settings className="h-4 w-4" /> {t(language, "settings")}
                   </button>
-                  <button className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-200 hover:bg-red-500/10" type="button" onClick={handleLogout}>
+                  <button data-ui-button className="alels-profile-action mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#ffffff]" type="button" onClick={handleLogout}>
                     <LogOut className="h-4 w-4" /> {t(language, "logout")}
                   </button>
                 </div>
