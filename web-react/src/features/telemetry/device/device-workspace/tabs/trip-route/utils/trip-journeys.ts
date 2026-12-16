@@ -4,6 +4,23 @@ export function journeyCards(response?: TripListResponse): TripJourney[] {
   return (response?.journeys ?? []).map(journey => ({ ...journey.trip, idleDetails: journey.idleDetails }));
 }
 
+export const tripStatusOptions = [
+  { value: "ALL", label: "All Status" },
+  { value: "COMPLETED", label: "Completed" },
+  { value: "COMPLETED_TRIP_IDLE", label: "Completed Trip/Idle" },
+  { value: "COMPLETED_STOP", label: "Completed Stop" },
+  { value: "IN_PROGRESS", label: "In Progress" },
+] as const;
+
+export function matchesTripStatus(trip: Pick<TripJourney, "status" | "type">, filter: string) {
+  switch (filter) {
+    case "ALL": return true;
+    case "COMPLETED_TRIP_IDLE": return trip.status === "COMPLETED" && (trip.type === "TRIP" || trip.type === "IDLE");
+    case "COMPLETED_STOP": return trip.status === "COMPLETED" && trip.type === "STOP";
+    default: return trip.status === filter;
+  }
+}
+
 export function idleMetrics(trip: TripJourney) {
   const sum = (key: "fuelConsumption" | "fuelCost") => trip.idleDetails.every(idle =>
     idle[key] != null && Number.isFinite(idle[key]) && idle[key]! >= 0)

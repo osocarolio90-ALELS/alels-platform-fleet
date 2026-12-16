@@ -10,9 +10,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.AssetAssignmentRequest;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchAsset;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchPreview;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchRequest;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.AssetAssignmentRow;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.AssignmentLookupOption;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.DriverManualAssignmentRequest;
@@ -29,6 +33,23 @@ public class AssignmentController {
 
     public AssignmentController(AssignmentService service) {
         this.service = service;
+    }
+
+    @GetMapping("/workspace/{deviceId}/{asset}/options")
+    public List<AssignmentLookupOption> switchOptions(Authentication auth, @PathVariable Long deviceId, @PathVariable SwitchAsset asset) {
+        return service.switchOptions(user(auth), deviceId, asset);
+    }
+
+    @GetMapping("/workspace/{deviceId}/{asset}/preview")
+    public SwitchPreview previewSwitch(Authentication auth, @PathVariable Long deviceId, @PathVariable SwitchAsset asset,
+                                       @RequestParam Long assetId) {
+        return service.previewSwitch(user(auth), deviceId, asset, assetId);
+    }
+
+    @PutMapping("/workspace/{deviceId}/{asset}")
+    public void switchAsset(Authentication auth, @PathVariable Long deviceId, @PathVariable SwitchAsset asset,
+                            @RequestBody SwitchRequest request) {
+        service.switchAsset(user(auth), deviceId, asset, request);
     }
 
     @GetMapping("/assets")

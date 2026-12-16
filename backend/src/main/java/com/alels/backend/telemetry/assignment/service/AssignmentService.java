@@ -1,6 +1,7 @@
 package com.alels.backend.telemetry.assignment.service;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -8,6 +9,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.AssetAssignmentRequest;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchAsset;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchBinding;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchPreview;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchRequest;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.AssetAssignmentRow;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.AssignmentLookupOption;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.DriverManualAssignmentRequest;
@@ -29,11 +34,92 @@ public class AssignmentService {
         return repository.assetAssignmentList(user.companyId(), user.normalizedRole());
     }
 
+    @Transactional(readOnly = true)
+    public List<AssignmentLookupOption> switchOptions(JwtUserContext user, Long deviceId, SwitchAsset asset) {
+        scopedDeviceCompany(user, deviceId);
+        return asset == SwitchAsset.VEHICLE ? vehicleOptions(user) : driverOptions(user);
+    }
+
+    @Transactional(readOnly = true)
+    public SwitchPreview previewSwitch(JwtUserContext user, Long deviceId, SwitchAsset asset, Long assetId) {
+        scopedDeviceCompany(user, deviceId);
+        return inspectSwitch(user, deviceId, asset, assetId);
+    }
+
+    @Transactional
+    public void switchAsset(JwtUserContext user, Long deviceId, SwitchAsset asset, SwitchRequest request) {
+        scopedDeviceCompany(user, deviceId);
+        // Serialize confirmation with existing Assignment writes while comparing the preview.
+        repository.lockSwitchAssignments(asset);
+        Long companyId = scopedDeviceCompany(user, deviceId);
+        if (request == null || request.expected() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Konfirmasi assignment diperlukan.");
+        }
+        var current = inspectSwitch(user, deviceId, asset, request.assetId());
+        if (!current.equals(request.expected())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Assignment sudah berubah. Pilih kembali aset untuk melihat kondisi terbaru.");
+        }
+        Long assetId = request.assetId();
+        if (asset == SwitchAsset.VEHICLE) {
+            if (Objects.equals(current.vehicleId(), assetId)) return;
+            Long id = repository.createVehicleDevice(new VehicleDeviceAssignmentRequest(companyId, assetId, deviceId, null), user.userId());
+            for (var binding : current.bindings()) {
+                if (!deviceId.equals(binding.deviceId())) {
+                    repository.syncManualDriverVehicle(binding.deviceId(), null, user.userId());
+                }
+            }
+            repository.syncManualDriverVehicle(deviceId, assetId, user.userId());
+            repository.log(user.userId(), user.companyId(), "VEHICLE_DEVICE_ASSIGNMENT", id, "WORKSPACE_VEHICLE_SWITCH");
+        } else {
+            if (current.bindings().size() == 1 && current.bindings().stream().anyMatch(binding ->
+                    "MANUAL".equals(binding.kind()) && deviceId.equals(binding.deviceId()) && assetId.equals(binding.assetId()))) return;
+            for (var binding : current.bindings()) {
+                if ("AUTO".equals(binding.kind())) repository.endAutoDriverSession(binding.id());
+                else repository.removeDriverManual(binding.id(), user.userId());
+            }
+            Long id = repository.createDriverManual(
+                    new DriverManualAssignmentRequest(companyId, current.vehicleId(), deviceId, assetId, null), user.userId());
+            repository.log(user.userId(), user.companyId(), "DRIVER_MANUAL_ASSIGNMENT", id, "WORKSPACE_DRIVER_SWITCH");
+        }
+    }
+
+    private SwitchPreview inspectSwitch(JwtUserContext user, Long deviceId, SwitchAsset asset, Long assetId) {
+        assertAssetAccess(user, asset, assetId);
+        var bindings = accessibleBindings(user, asset, deviceId, assetId);
+        return new SwitchPreview(repository.activeVehicleId(deviceId).orElse(null), bindings);
+    }
+
+    private List<SwitchBinding> accessibleBindings(JwtUserContext user, SwitchAsset asset, Long deviceId, Long assetId) {
+        var bindings = repository.switchBindings(asset, deviceId, assetId);
+        for (var binding : bindings) {
+            assertCompanyAccess(user, binding.companyId());
+            if (binding.deviceId() != null) scopedDeviceCompany(user, binding.deviceId());
+        }
+        return bindings;
+    }
+
+    private Long scopedDeviceCompany(JwtUserContext user, Long deviceId) {
+        Long company = repository.deviceCompanyId(deviceId).filter(id -> id > 0)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Device tidak ditemukan."));
+        assertCompanyAccess(user, company);
+        return company;
+    }
+
+    private void assertAssetAccess(JwtUserContext user, SwitchAsset asset, Long assetId) {
+        if (assetId == null || assetId <= 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Aset wajib dipilih.");
+        Long company = (asset == SwitchAsset.VEHICLE ? repository.vehicleCompanyId(assetId) : repository.driverCompanyId(assetId))
+                .filter(id -> id > 0).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Aset tidak ditemukan."));
+        assertCompanyAccess(user, company);
+        if (List.of("SUPERADMIN", "ADMIN").contains(user.normalizedRole()) && !repository.rootCompanyId().filter(company::equals).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Pilih aset milik company root ALELS.");
+        }
+    }
+
     @Transactional
     public Long createAssetAssignment(JwtUserContext user, AssetAssignmentRequest request) {
         Long effectiveCompanyId = resolveVehicleDeviceCompany(user, request.companyId(), request.vehicleId(), request.deviceId());
         if (request.driverId() != null) {
-            validateDriverForCompany(user, request.driverId(), effectiveCompanyId);
+            validateDriverAccess(user, request.driverId(), request.deviceId());
         }
         VehicleDeviceAssignmentRequest vehicleDeviceRequest = new VehicleDeviceAssignmentRequest(effectiveCompanyId, request.vehicleId(), request.deviceId(), request.notes());
         Long id = repository.createVehicleDevice(vehicleDeviceRequest, user.userId());
@@ -51,7 +137,7 @@ public class AssignmentService {
         assertAssignmentAccess(user, "vehicle_device_assignments", id);
         Long effectiveCompanyId = resolveVehicleDeviceCompany(user, request.companyId(), request.vehicleId(), request.deviceId());
         if (request.driverId() != null) {
-            validateDriverForCompany(user, request.driverId(), effectiveCompanyId);
+            validateDriverAccess(user, request.driverId(), request.deviceId());
         }
         VehicleDeviceAssignmentRequest vehicleDeviceRequest = new VehicleDeviceAssignmentRequest(effectiveCompanyId, request.vehicleId(), request.deviceId(), request.notes());
         repository.updateVehicleDevice(id, vehicleDeviceRequest, user.userId());
@@ -99,6 +185,7 @@ public class AssignmentService {
         return repository.vehicleDeviceList(user.companyId(), user.normalizedRole());
     }
 
+    @Transactional
     public Long createVehicleDevice(JwtUserContext user, VehicleDeviceAssignmentRequest request) {
         Long effectiveCompanyId = resolveVehicleDeviceCompany(user, request.companyId(), request.vehicleId(), request.deviceId());
         VehicleDeviceAssignmentRequest normalizedRequest = new VehicleDeviceAssignmentRequest(effectiveCompanyId, request.vehicleId(), request.deviceId(), request.notes());
@@ -107,6 +194,7 @@ public class AssignmentService {
         return id;
     }
 
+    @Transactional
     public void updateVehicleDevice(JwtUserContext user, Long id, VehicleDeviceAssignmentRequest request) {
         assertAssignmentAccess(user, "vehicle_device_assignments", id);
         Long effectiveCompanyId = resolveVehicleDeviceCompany(user, request.companyId(), request.vehicleId(), request.deviceId());
@@ -125,6 +213,7 @@ public class AssignmentService {
         return repository.driverManualList(user.companyId(), user.normalizedRole());
     }
 
+    @Transactional
     public Long createDriverManual(JwtUserContext user, DriverManualAssignmentRequest request) {
         validateDriverManual(user, request);
         Long id = repository.createDriverManual(request, user.userId());
@@ -132,6 +221,7 @@ public class AssignmentService {
         return id;
     }
 
+    @Transactional
     public void updateDriverManual(JwtUserContext user, Long id, DriverManualAssignmentRequest request) {
         assertAssignmentAccess(user, "driver_manual_assignments", id);
         validateDriverManual(user, request);
@@ -170,10 +260,8 @@ public class AssignmentService {
         if (vehicleId == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vehicle wajib dipilih.");
         }
-        Long vehicleCompanyId = repository.vehicleCompanyId(vehicleId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Vehicle tidak ditemukan atau sudah dihapus."));
-        if (!vehicleCompanyId.equals(deviceCompanyId)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vehicle harus berada dalam company yang sama dengan device.");
-        }
+        assertAssetAccess(user, SwitchAsset.VEHICLE, vehicleId);
+        accessibleBindings(user, SwitchAsset.VEHICLE, deviceId, vehicleId);
         if (requestedCompanyId != null && !requestedCompanyId.equals(deviceCompanyId)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Company assignment harus mengikuti company device.");
         }
@@ -181,19 +269,16 @@ public class AssignmentService {
     }
 
     private void validateDriverManual(JwtUserContext user, DriverManualAssignmentRequest request) {
-        Long effectiveCompanyId = resolveVehicleDeviceCompany(user, request.companyId(), request.vehicleId(), request.deviceId());
+        resolveVehicleDeviceCompany(user, request.companyId(), request.vehicleId(), request.deviceId());
         if (request.driverId() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Driver wajib diisi untuk manual driver pairing.");
         }
-        validateDriverForCompany(user, request.driverId(), effectiveCompanyId);
+        validateDriverAccess(user, request.driverId(), request.deviceId());
     }
 
-    private void validateDriverForCompany(JwtUserContext user, Long driverId, Long companyId) {
-        Long driverCompanyId = repository.driverCompanyId(driverId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Driver tidak ditemukan."));
-        assertCompanyAccess(user, driverCompanyId);
-        if (!companyId.equals(driverCompanyId)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Driver harus berada dalam company yang sama dengan device.");
-        }
+    private void validateDriverAccess(JwtUserContext user, Long driverId, Long deviceId) {
+        assertAssetAccess(user, SwitchAsset.DRIVER, driverId);
+        accessibleBindings(user, SwitchAsset.DRIVER, deviceId, driverId);
     }
 
     private void assertAssignmentAccess(JwtUserContext user, String table, Long id) {
@@ -202,7 +287,8 @@ public class AssignmentService {
     }
 
     private void assertCompanyAccess(JwtUserContext user, Long companyId) {
-        if (!repository.canAccessCompany(companyId, user.companyId(), user.normalizedRole())) {
+        if (!List.of("SUPERADMIN", "ADMIN", "OWNER", "MANAGER", "CLIENTUSER", "TECHUSER").contains(user.normalizedRole())
+                || !repository.canAccessCompany(companyId, user.companyId(), user.normalizedRole())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Anda tidak memiliki akses assignment company tersebut.");
         }
     }

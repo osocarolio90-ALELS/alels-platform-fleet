@@ -99,8 +99,8 @@ export function AssignmentPage() {
         .filter(Boolean)
     );
 
-    return vehicles.filter((vehicle) => vehicle.companyId === form.companyId && !pairedVehicleIds.has(vehicle.id));
-  }, [form.companyId, form.vehicleId, rows, vehicles]);
+    return vehicles.filter((vehicle) => !pairedVehicleIds.has(vehicle.id));
+  }, [form.vehicleId, rows, vehicles]);
 
   const availableDevices = useMemo(() => {
     const pairedDeviceIds = new Set(
@@ -113,10 +113,7 @@ export function AssignmentPage() {
     return devices.filter((device) => !pairedDeviceIds.has(device.id));
   }, [form.deviceId, rows, devices]);
 
-  const availableDrivers = useMemo(
-    () => drivers.filter((driver) => driver.companyId === form.companyId),
-    [drivers, form.companyId]
-  );
+  const availableDrivers = drivers;
   const selectedDevice = devices.find((device) => device.id === form.deviceId);
 
   function selectDevice(value: string) {

@@ -18,8 +18,16 @@ public class AuditLogService {
     }
 
     public void logTelemetryHistoryDeletion(Long userId, Long companyId, String imei, int deletedRows) {
+        logHistoryDeletion(userId, companyId, imei, deletedRows, "DEVICE_TELEMETRY_HISTORY");
+    }
+
+    public void logTcpHistoryDeletion(Long userId, Long companyId, String imei, int deletedRows) {
+        logHistoryDeletion(userId, companyId, imei, deletedRows, "DEVICE_TCP_HISTORY");
+    }
+
+    private void logHistoryDeletion(Long userId, Long companyId, String imei, int deletedRows, String entityType) {
         String metadata = "{\"imei\":\"" + escape(imei) + "\",\"deletedRows\":" + deletedRows + "}";
-        auditLogRepository.insert(userId, companyId, "PERMANENT_DELETE", "DEVICE_TELEMETRY_HISTORY", imei, null, metadata);
+        auditLogRepository.insert(userId, companyId, "PERMANENT_DELETE", entityType, imei, null, metadata);
     }
 
     private String escape(String value) {

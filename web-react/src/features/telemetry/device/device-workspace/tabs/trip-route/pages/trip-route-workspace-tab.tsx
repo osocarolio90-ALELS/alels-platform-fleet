@@ -1,6 +1,7 @@
+import { DateTimeField } from "@/components/ui/date-time-field";
 import { useQuery } from "@tanstack/react-query";
 import html2canvas from "html2canvas";
-import { Download, Expand, Eye, EyeOff, LocateFixed, Search, Shrink } from "lucide-react";
+import { Download, Expand, Eye, EyeOff, LocateFixed, Shrink } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { TelemetryMap, type MapViewportPadding, type WorkspaceMapEvent } from "../../telemetry/components/telemetry-map";
@@ -14,7 +15,7 @@ import { TripSelectionList } from "../components/trip-selection-list";
 import { TripFullscreenInstruments } from "../components/trip-fullscreen-instruments";
 import { TRIP_ROUTE_MAP_PROVIDER } from "../config/trip-route-map-provider";
 import { exportTripHistory } from "../utils/trip-log-export";
-import { journeyCards, journeyPlaybackPoints } from "../utils/trip-journeys";
+import { journeyCards, journeyPlaybackPoints, matchesTripStatus, tripStatusOptions } from "../utils/trip-journeys";
 import { useTripPlayback } from "../hooks/use-trip-playback";
 import type { TripEvent, TripInstrumentSourceMap, TripParameter, TripPlaybackTelemetryRow, TripPoint, TripSummary } from "../types/device-workspace-trip-route";
 import "../trip-route.css";
@@ -29,11 +30,10 @@ export function TripRouteWorkspaceTab({ deviceId, imei, vehicleType, refreshToke
   const [to, setTo] = useState(defaults.to);
   const [applied, setApplied] = useState(defaults);
   const [liveRange, setLiveRange] = useState(true);
+  const [allPeriods, setAllPeriods] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tripsVisible, setTripsVisible] = useState(true);
   const [status, setStatus] = useState("ALL");
-  const [driver, setDriver] = useState("ALL");
-  const [location, setLocation] = useState("");
   const [followLatest, setFollowLatest] = useState(true);
   const [checkedTripIds, setCheckedTripIds] = useState<Set<string>>(() => new Set());
   const [validationError, setValidationError] = useState("");
@@ -48,10 +48,13 @@ export function TripRouteWorkspaceTab({ deviceId, imei, vehicleType, refreshToke
   const playbackRunningRef = useRef(false);
 
   const listQuery = useQuery({
-    queryKey: ["device-workspace", "trip-route", deviceId, applied.from, applied.to, liveRange, refreshToken],
-    queryFn: () => getTrips(deviceId, new Date(applied.from).toISOString(), liveRange ? new Date().toISOString() : new Date(applied.to).toISOString()),
+    queryKey: ["device-workspace", "trip-route", deviceId, allPeriods, applied.from, applied.to, liveRange, refreshToken],
+    queryFn: ({ signal }) => getTrips(deviceId, allPeriods ? "all" : {
+      from: new Date(applied.from).toISOString(),
+      to: liveRange ? new Date().toISOString() : new Date(applied.to).toISOString(),
+    }, signal),
     enabled: deviceId > 0,
-    refetchInterval: () => playbackRunningRef.current ? false : 15_000,
+    refetchInterval: () => allPeriods || playbackRunningRef.current ? false : 15_000,
   });
   const trips = useMemo(() => journeyCards(listQuery.data), [listQuery.data]);
 
@@ -128,12 +131,7 @@ export function TripRouteWorkspaceTab({ deviceId, imei, vehicleType, refreshToke
   },[deviceId,instrumentProfilesQuery.data]);
 
   const selected = trips.find(trip => trip.id === selectedId) || null;
-  const drivers = useMemo(() => [...new Set(trips.map(trip => trip.driverName).filter(name => name && name !== "-"))], [trips]);
-  const filtered = useMemo(() => trips.filter(trip =>
-    (status === "ALL" || trip.status === status)
-    && (driver === "ALL" || trip.driverName === driver)
-    && (!location || tripLocation(trip).includes(location.toLowerCase()))
-  ), [trips, status, driver, location]);
+  const filtered = useMemo(() => trips.filter(trip => matchesTripStatus(trip, status)), [trips, status]);
 
   const selectedSegments = useMemo(
     () => trips.filter(trip => checkedTripIds.has(trip.id)).sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)),
@@ -214,14 +212,15 @@ export function TripRouteWorkspaceTab({ deviceId, imei, vehicleType, refreshToke
       setValidationError("Date To must be later than Date From.");
       return;
     }
-    if (end.getTime() - start.getTime() > 31 * 86400000) {
-      setValidationError("Date range cannot exceed 31 days.");
-      return;
-    }
+    setApplied({ from, to });
+    applyPeriod(false);
+  }
+
+  function applyPeriod(all: boolean) {
     setValidationError("");
+    setAllPeriods(all);
     setLiveRange(false);
     setFollowLatest(false);
-    setApplied({ from, to });
     setSelectedId(null);
     setCheckedTripIds(new Set());
   }
@@ -306,12 +305,13 @@ export function TripRouteWorkspaceTab({ deviceId, imei, vehicleType, refreshToke
   const playbackEnd = selectedSegments.at(-1)?.endTime;
   return <section className="dw-trip-route-tab">
     <header className="dw-trip-filters">
-      <label>Date From<input type="datetime-local" value={from} onChange={event => setFrom(event.target.value)}/></label>
-      <label>Date To<input type="datetime-local" value={to} onChange={event => setTo(event.target.value)}/></label>
-      <label>Trip Status<select value={status} onChange={event => setStatus(event.target.value)}><option value="ALL">All Status</option><option value="COMPLETED">Completed</option><option value="IN_PROGRESS">In Progress</option></select></label>
-      <label>Driver<select value={driver} onChange={event => setDriver(event.target.value)}><option value="ALL">All Driver</option>{drivers.map(name => <option key={name}>{name}</option>)}</select></label>
-      <label className="search">Search Location<span><Search/><input value={location} onChange={event => setLocation(event.target.value)} placeholder="Coordinate or location"/></span></label>
+      <DateTimeField label="From" value={from} onChange={setFrom}/>
+      <DateTimeField label="To" value={to} onChange={setTo}/>
+      <label>Trip Status<select value={status} onChange={event => setStatus(event.target.value)}>
+        {tripStatusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+      </select></label>
       <button type="button" className="primary" onClick={apply}>Apply</button>
+      <button type="button" className={allPeriods ? "active" : ""} aria-pressed={allPeriods} onClick={() => applyPeriod(true)}>All</button>
       <button type="button" onClick={() => void exportTrips()}><Download/>Export</button>
     </header>
     {validationError ? <div className="dw-trip-error" role="alert">{validationError}</div> : null}
@@ -411,12 +411,6 @@ function defaultRange() {
 function localInput(value: Date) {
   const local = new Date(value.getTime() - value.getTimezoneOffset() * 60000);
   return local.toISOString().slice(0, 16);
-}
-function coordinate(lat?: number | null, lng?: number | null) {
-  return Number.isFinite(lat) && Number.isFinite(lng) ? `${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}` : "No location";
-}
-function tripLocation(trip: TripSummary) {
-  return `${coordinate(trip.startLatitude, trip.startLongitude)} ${coordinate(trip.endLatitude, trip.endLongitude)}`.toLowerCase();
 }
 async function captureTripMapSnapshot(element: HTMLElement, routes: WorkspaceTrackPoint[][]) {
   try {

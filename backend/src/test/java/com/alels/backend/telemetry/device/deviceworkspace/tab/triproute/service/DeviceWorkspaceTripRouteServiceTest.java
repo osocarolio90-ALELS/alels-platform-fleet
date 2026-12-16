@@ -46,6 +46,33 @@ class DeviceWorkspaceTripRouteServiceTest {
     private final JwtUserContext user = new JwtUserContext(7L, 20L, "CLIENTUSER", "user@example.test", 1L);
 
     @Test
+    void allTripsUsesFullRecordedBounds() {
+        authorized();
+        Instant first = Instant.parse("2025-01-01T04:00:00Z");
+        Instant last = Instant.parse("2026-08-12T05:00:00Z");
+        when(repository.historyBounds("359000000000011"))
+                .thenReturn(new DeviceWorkspaceTripRouteRepository.TimeWindow(first, last));
+
+        service.allTrips(user, 11L);
+
+        verify(repository).scanPoints(eq("359000000000011"), eq(first), eq(last), any(), any());
+    }
+
+    @Test
+    void selectedLogsKeepSeparateTripsAcrossMonths() {
+        authorized();
+        String first = "2025-01-01T04:00:00Z", last = "2026-08-12T05:00:00Z";
+        var request = new SelectedLogsRequest(List.of(
+                new SelectedTimeRange(first, first), new SelectedTimeRange(last, last)), 0, 15, null);
+
+        service.selectedLogs(user, 11L, request);
+
+        verify(repository).selectedLogPoints("359000000000011", List.of(
+                new DeviceWorkspaceTripRouteRepository.TimeWindow(Instant.parse(first), Instant.parse(first)),
+                new DeviceWorkspaceTripRouteRepository.TimeWindow(Instant.parse(last), Instant.parse(last))), 0, 15);
+    }
+
+    @Test
     void rejectsDeviceOutsideAuthenticatedScope() {
         when(deviceRepository.accessById(99L, 20L, "CLIENTUSER")).thenReturn(Optional.empty());
         assertThrows(ResponseStatusException.class, () -> service.trips(
@@ -126,10 +153,12 @@ class DeviceWorkspaceTripRouteServiceTest {
     }
 
     @Test
-    void rejectsRangesLongerThanThirtyOneDays() {
+    void acceptsCustomRangeLongerThanThirtyOneDays() {
         authorized();
-        assertThrows(ResponseStatusException.class, () -> service.trips(
-                user, 11L, "2026-06-01T00:00:00Z", "2026-08-02T00:00:00Z"));
+        Instant from = Instant.parse("2026-06-01T00:00:00Z");
+        Instant to = Instant.parse("2026-08-02T00:00:00Z");
+        service.trips(user, 11L, from.toString(), to.toString());
+        verify(repository).scanPoints(eq("359000000000011"), eq(from), eq(to), any(), any());
     }
 
     @Test
@@ -425,8 +454,8 @@ class DeviceWorkspaceTripRouteServiceTest {
     @Test
     void rejectsPermanentHistoryDeletionForClientUser() {
         assertThrows(ResponseStatusException.class, () -> service.deleteAllHistory(
-                user, 11L, new DeleteDeviceHistoryRequest("359000000000011")));
-        verify(repository, never()).deleteAllHistory(any(), any());
+                user, 11L, historyDeletion("359000000000011")));
+        verify(repository, never()).deleteAllHistory(any(), any(), any());
     }
 
     @Test
@@ -435,8 +464,8 @@ class DeviceWorkspaceTripRouteServiceTest {
         when(deviceRepository.accessById(11L, 20L, "OWNER"))
                 .thenReturn(Optional.of(new DeviceAccess(11L, "359000000000011", 20L)));
         assertThrows(ResponseStatusException.class, () -> service.deleteAllHistory(
-                admin, 11L, new DeleteDeviceHistoryRequest("wrong-imei")));
-        verify(repository, never()).deleteAllHistory(any(), any());
+                admin, 11L, historyDeletion("wrong-imei")));
+        verify(repository, never()).deleteAllHistory(any(), any(), any());
     }
 
     @ParameterizedTest
@@ -446,13 +475,13 @@ class DeviceWorkspaceTripRouteServiceTest {
         when(deviceRepository.accessById(11L, 20L, role))
                 .thenReturn(Optional.of(new DeviceAccess(11L, "359000000000011", 20L)));
         var deletion = new DeleteDeviceHistoryResponse("359000000000011", "2026-08-15T10:00:00Z",
-                10, 20, 30, 2, 4, 10, 1, 1);
-        when(repository.deleteAllHistory(eq("359000000000011"), any())).thenReturn(deletion);
+                10, 20, 30, 0, 0, 0, 0, 0);
+        when(repository.deleteAllHistory(eq("359000000000011"), eq(List.of(new DeviceWorkspaceTripRouteRepository.TimeWindow(Instant.parse("2026-08-01T00:00:00Z"), Instant.parse("2026-08-02T00:00:00Z")))), any())).thenReturn(deletion);
 
-        var result = service.deleteAllHistory(admin, 11L, new DeleteDeviceHistoryRequest("359000000000011"));
+        var result = service.deleteAllHistory(admin, 11L, historyDeletion("359000000000011"));
 
-        assertEquals(78, result.totalDeletedRows());
-        verify(auditLogService).logTelemetryHistoryDeletion(8L, 20L, "359000000000011", 78);
+        assertEquals(60, result.totalDeletedRows());
+        verify(auditLogService).logTelemetryHistoryDeletion(8L, 20L, "359000000000011", 60);
     }
 
 
@@ -460,9 +489,25 @@ class DeviceWorkspaceTripRouteServiceTest {
     void rejectsPermanentHistoryDeletionForAdmin() {
         JwtUserContext admin = new JwtUserContext(8L, 20L, "ADMIN", "admin@example.test", 1L);
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
-                () -> service.deleteAllHistory(admin, 11L, new DeleteDeviceHistoryRequest("359000000000011")));
+                () -> service.deleteAllHistory(admin, 11L, historyDeletion("359000000000011")));
         assertEquals(403, error.getStatusCode().value());
-        verify(repository, never()).deleteAllHistory(any(), any());
+        verify(repository, never()).deleteAllHistory(any(), any(), any());
+    }
+
+    @Test
+    void rejectsPermanentHistoryDeletionWithoutExplicitRanges() {
+        JwtUserContext admin = new JwtUserContext(8L, 20L, "OWNER", "owner@example.test", 1L);
+        when(deviceRepository.accessById(11L, 20L, "OWNER"))
+                .thenReturn(Optional.of(new DeviceAccess(11L, "359000000000011", 20L)));
+        var error = assertThrows(ResponseStatusException.class, () -> service.deleteAllHistory(
+                admin, 11L, new DeleteDeviceHistoryRequest("359000000000011", null)));
+        assertEquals(400, error.getStatusCode().value());
+        verify(repository, never()).deleteAllHistory(any(), any(), any());
+    }
+
+    private DeleteDeviceHistoryRequest historyDeletion(String imei) {
+        return new DeleteDeviceHistoryRequest(imei, List.of(new SelectedTimeRange(
+                "2026-08-01T00:00:00Z", "2026-08-02T00:00:00Z")));
     }
 
     private void mockTripPoints(List<TelemetryPoint> points) {

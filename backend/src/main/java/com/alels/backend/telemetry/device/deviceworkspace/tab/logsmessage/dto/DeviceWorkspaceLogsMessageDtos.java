@@ -3,6 +3,8 @@ package com.alels.backend.telemetry.device.deviceworkspace.tab.logsmessage.dto;
 import java.util.List;
 
 public final class DeviceWorkspaceLogsMessageDtos {
+    public record TrafficDeletion(String imeiConfirmation, String from, String to, String search, String eventType, String transport) {}
+    public record TrafficDeletionResult(int deletedRows) {}
     private DeviceWorkspaceLogsMessageDtos() {}
     public record Page<T>(List<T> rows, int page, int size, long totalRows, int totalPages) {}
     public record TrafficRow(Long id, String timestamp, String eventType, String title, String imei,

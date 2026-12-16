@@ -68,7 +68,7 @@ public final class DeviceWorkspaceTripRouteDtos {
     public record DeviceLogPage(List<TripLogRow> rows, boolean hasMore,
                                 String nextBeforeTime, Long nextBeforeId, Long latestTelemetryId) {}
     public record LatestDeviceLog(Long latestTelemetryId) {}
-    public record DeleteDeviceHistoryRequest(String imeiConfirmation) {}
+    public record DeleteDeviceHistoryRequest(String imeiConfirmation, List<SelectedTimeRange> ranges) {}
     public record DeleteDeviceHistoryResponse(
             String imei, String resetAt, int telemetryRows, int ioRows,
             int normalizedRows, int alertRows, int eventRows, int rawPacketRows, int latestPositionRows, int presenceRows

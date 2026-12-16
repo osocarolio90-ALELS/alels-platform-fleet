@@ -1,7 +1,14 @@
 package com.alels.backend.telemetry.assignment.dto;
 
+import java.util.List;
+
 public final class AssignmentDtos {
     private AssignmentDtos() {}
+
+    public enum SwitchAsset { VEHICLE, DRIVER }
+    public record SwitchBinding(String kind, Long id, Long deviceId, String imei, Long assetId, Long companyId) {}
+    public record SwitchPreview(Long vehicleId, List<SwitchBinding> bindings) {}
+    public record SwitchRequest(Long assetId, SwitchPreview expected) {}
 
     public record AssignmentLookupOption(
             Long id,

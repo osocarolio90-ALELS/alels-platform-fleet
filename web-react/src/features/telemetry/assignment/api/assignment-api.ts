@@ -2,6 +2,24 @@ import { api } from "@/lib/api";
 
 const BASE = "/api/assignment";
 
+export type SwitchAsset = "DRIVER" | "VEHICLE";
+export type AssignmentSwitchPreview = {
+  vehicleId: number | null;
+  bindings: { kind: string; id: number; deviceId: number | null; imei: string | null; assetId: number | null; companyId: number }[];
+};
+
+export async function getSwitchOptions(deviceId: number, asset: SwitchAsset, signal: AbortSignal) {
+  return (await api.get<AssignmentLookupOption[]>(`${BASE}/workspace/${deviceId}/${asset}/options`, { signal })).data;
+}
+
+export async function getSwitchPreview(deviceId: number, asset: SwitchAsset, assetId: number, signal: AbortSignal) {
+  return (await api.get<AssignmentSwitchPreview>(`${BASE}/workspace/${deviceId}/${asset}/preview`, { params: { assetId }, signal })).data;
+}
+
+export async function switchWorkspaceAsset(deviceId: number, asset: SwitchAsset, assetId: number, expected: AssignmentSwitchPreview) {
+  await api.put(`${BASE}/workspace/${deviceId}/${asset}`, { assetId, expected });
+}
+
 export type AssignmentLookupOption = {
   id: number;
   label: string;

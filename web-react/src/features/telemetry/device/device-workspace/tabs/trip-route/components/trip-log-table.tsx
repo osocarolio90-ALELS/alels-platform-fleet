@@ -26,7 +26,7 @@ export function TripLogTable({ deviceId, imei, selectedSegments, rangeIdentity }
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState<(typeof PAGE_SIZES)[number]>(15);
-  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteScope, setDeleteScope] = useState<{ deviceId: number; imei: string; ranges: SelectedTimeRange[] } | null>(null);
   const [confirmation, setConfirmation] = useState("");
   const [deleteNotice, setDeleteNotice] = useState("");
   const [exporting, setExporting] = useState<ExportFormat | null>(null);
@@ -104,13 +104,13 @@ export function TripLogTable({ deviceId, imei, selectedSegments, rangeIdentity }
   const totalRows = query.data?.totalRows ?? 0;
 
   const deleteMutation = useMutation({
-    mutationFn: () => deleteAllDeviceHistory(deviceId, confirmation),
+    mutationFn: (scope: NonNullable<typeof deleteScope>) => deleteAllDeviceHistory(scope.deviceId, confirmation, scope.ranges),
     onSuccess: async result => {
-      setDeleteOpen(false);
+      setDeleteScope(null);
       setConfirmation("");
       setPage(0);
       const total = result.telemetryRows + result.ioRows + result.normalizedRows + result.alertRows + result.eventRows + result.rawPacketRows + result.latestPositionRows + result.presenceRows;
-      setDeleteNotice(`${total} database records were permanently deleted. New telemetry will start a new history.`);
+      setDeleteNotice(`${total} database records were permanently deleted from the selected ranges.`);
       await queryClient.invalidateQueries({ queryKey: ["device-workspace"] });
     },
   });
@@ -156,7 +156,12 @@ export function TripLogTable({ deviceId, imei, selectedSegments, rangeIdentity }
             <button type="button" onClick={() => void exportSelection("csv")}>CSV (.csv)</button>
           </div> : null}
         </div>
-        {canDeleteAll ? <Button type="button" size="sm" variant="destructive" onClick={() => { setDeleteNotice(""); setDeleteOpen(true); }} disabled={!imei}><Trash2/>Delete All Data</Button> : null}
+        {canDeleteAll ? <Button type="button" size="sm" variant="destructive" onClick={() => {
+          deleteMutation.reset();
+          setConfirmation("");
+          setDeleteNotice("");
+          setDeleteScope({ deviceId, imei, ranges });
+        }} disabled={!imei || !ranges.length}><Trash2/>Delete All Data</Button> : null}
       </div>
     </header>
 
@@ -190,11 +195,16 @@ export function TripLogTable({ deviceId, imei, selectedSegments, rangeIdentity }
       </div>
     </footer>
 
-    {deleteOpen ? <div className="dw-trip-delete-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !deleteMutation.isPending) setDeleteOpen(false); }}>
+    {deleteScope && deleteScope.deviceId === deviceId && deleteScope.imei === imei && canDeleteAll ? <div className="dw-trip-delete-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !deleteMutation.isPending) setDeleteScope(null); }}>
       <section className="dw-trip-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-device-history-title">
         <header><TriangleAlert/><div><h2 id="delete-device-history-title">Permanently Delete All Device History</h2><p>This action cannot be undone.</p></div></header>
-        <div className="dw-trip-delete-body"><p>All GPS telemetry, device log parameters, generated telemetry alerts, raw packets, and the latest stored position for this device will be permanently deleted from the database.</p><p>The device, vehicle, driver, assignments, commands, and workspace configuration will remain unchanged. New incoming telemetry will be stored as a new history.</p><label>Type IMEI <strong>{imei}</strong> to confirm<input autoFocus value={confirmation} onChange={event => setConfirmation(event.target.value)} disabled={deleteMutation.isPending}/></label>{deleteError ? <div className="dw-trip-error" role="alert">Deletion failed: {deleteError}. No partial deletion was saved.</div> : null}</div>
-        <footer><Button type="button" variant="outline" onClick={() => setDeleteOpen(false)} disabled={deleteMutation.isPending}>Cancel</Button><Button type="button" variant="destructive" onClick={() => deleteMutation.mutate()} disabled={confirmation.trim() !== imei || deleteMutation.isPending}><Trash2/>{deleteMutation.isPending ? "Deleting…" : "Permanently Delete"}</Button></footer>
+        <div className="dw-trip-delete-body">
+          <p>Telemetry and its log parameters for this IMEI will be deleted for the selected ranges below.</p>
+          <ul>{deleteScope.ranges.map((range, index) => <li key={index}>{formatDate(range.from)} – {formatDate(range.to)}</li>)}</ul>
+          <label>Type IMEI <strong>{imei}</strong> to confirm<input autoFocus value={confirmation} onChange={event => setConfirmation(event.target.value)} disabled={deleteMutation.isPending}/></label>
+          {deleteError && <div className="dw-trip-error" role="alert">{deleteError}</div>}
+        </div>
+        <footer><Button type="button" variant="outline" onClick={() => setDeleteScope(null)} disabled={deleteMutation.isPending}>Cancel</Button><Button type="button" variant="destructive" onClick={() => deleteMutation.mutate(deleteScope)} disabled={confirmation.trim() !== imei || deleteMutation.isPending}><Trash2/>{deleteMutation.isPending ? "Deleting…" : "Permanently Delete"}</Button></footer>
       </section>
     </div> : null}
   </section>;

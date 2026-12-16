@@ -9,6 +9,13 @@ import { useAuthStore } from "@/stores/auth-store";
 import { useThemeStore } from "@/stores/theme-store";
 import { cn } from "@/lib/utils";
 
+const REMEMBERED_ACCOUNT_KEY = "alels-login-account";
+
+function rememberedAccount() {
+  try { return localStorage.getItem(REMEMBERED_ACCOUNT_KEY) ?? ""; }
+  catch { return ""; }
+}
+
 export function LoginPage() {
   const navigate = useNavigate();
   const token = useAuthStore((state) => state.token);
@@ -16,15 +23,19 @@ export function LoginPage() {
   const setSession = useAuthStore((state) => state.setSession);
   const theme = useThemeStore((state) => state.theme);
   const toggleTheme = useThemeStore((state) => state.toggleTheme);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [account] = useState(rememberedAccount);
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(storedRememberMe);
+  const [rememberMe, setRememberMe] = useState(storedRememberMe || Boolean(account));
 
   const mutation = useMutation({
-    mutationFn: () => login(email.trim(), password),
-    onSuccess: (data) => {
-      setSession(data.token, data.user, rememberMe);
+    mutationFn: ({ username, password }: { username: string; password: string; remember: boolean }) => login(username, password),
+    gcTime: 0,
+    onSuccess: (data, input) => {
+      try {
+        if (input.remember) localStorage.setItem(REMEMBERED_ACCOUNT_KEY, input.username);
+        else localStorage.removeItem(REMEMBERED_ACCOUNT_KEY);
+      } catch { /* Browser storage can be disabled. */ }
+      setSession(data.token, data.user, input.remember);
       navigate("/server-monitor/overview");
     }
   });
@@ -33,9 +44,15 @@ export function LoginPage() {
     return <Navigate to="/server-monitor/overview" replace />;
   }
 
-  function onSubmit(event: FormEvent) {
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    mutation.mutate();
+    if (mutation.isPending) return;
+    const fields = new FormData(event.currentTarget);
+    mutation.mutate({
+      username: String(fields.get("username") ?? "").trim(),
+      password: String(fields.get("password") ?? ""),
+      remember: rememberMe,
+    });
   }
 
   return (
@@ -59,7 +76,7 @@ export function LoginPage() {
         </section>
 
         <section className="legacy-login-form-panel">
-          <form className="legacy-login-card" onSubmit={onSubmit}>
+          <form className="legacy-login-card" method="post" autoComplete="on" onSubmit={onSubmit}>
             <h1 className="legacy-login-title">
               Welcome Back
             </h1>
@@ -73,8 +90,9 @@ export function LoginPage() {
                 <UserRound className="legacy-field-icon" />
                 <input
                   className="legacy-input"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  name="username"
+                  defaultValue={account}
+                  required
                   placeholder="Enter your email or username"
                   type="text"
                   autoComplete="username"
@@ -82,14 +100,15 @@ export function LoginPage() {
               </div>
             </label>
 
-            <label className="legacy-field">
-              <span>Password</span>
+            <div className="legacy-field">
+              <span><label htmlFor="login-password">Password</label></span>
               <div className="legacy-input-box">
                 <Lock className="legacy-field-icon" />
                 <input
                   className="legacy-input"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
+                  id="login-password"
+                  name="password"
+                  required
                   placeholder="Enter your password"
                   type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
@@ -99,6 +118,8 @@ export function LoginPage() {
                   className="legacy-password-toggle"
                   onClick={() => setShowPassword((current) => !current)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-controls="login-password"
+                  aria-pressed={showPassword}
                   title={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (
@@ -108,7 +129,7 @@ export function LoginPage() {
                   )}
                 </button>
               </div>
-            </label>
+            </div>
 
             <div className="legacy-login-options">
               <label className="legacy-remember">

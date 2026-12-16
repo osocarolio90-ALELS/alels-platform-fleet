@@ -10,6 +10,8 @@ import org.springframework.stereotype.Repository;
 
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.AssetAssignmentRow;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.AssignmentLookupOption;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchAsset;
+import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.SwitchBinding;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.DriverManualAssignmentRequest;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.DriverManualAssignmentRow;
 import com.alels.backend.telemetry.assignment.dto.AssignmentDtos.VehicleDeviceAssignmentRequest;
@@ -21,6 +23,64 @@ public class AssignmentRepository {
 
     public AssignmentRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public Optional<Long> rootCompanyId() {
+        return jdbcTemplate.query("""
+                SELECT id FROM companies WHERE company_code='ALELS_TECH_INDONESIA' AND deleted_at IS NULL
+                """, (rs, row) -> rs.getLong("id")).stream().findFirst();
+    }
+
+    public Optional<Long> activeVehicleId(Long deviceId) {
+        return jdbcTemplate.query("""
+                SELECT vehicle_id FROM vehicle_device_assignments
+                WHERE device_id=? AND assignment_status='ACTIVE' AND deleted_at IS NULL
+                """, (rs, row) -> rs.getLong("vehicle_id"), deviceId).stream().findFirst();
+    }
+
+    public void lockSwitchAssignments(SwitchAsset asset) {
+        jdbcTemplate.execute("LOCK TABLE vehicle_device_assignments, driver_manual_assignments IN SHARE ROW EXCLUSIVE MODE");
+        if (asset == SwitchAsset.DRIVER) {
+            jdbcTemplate.execute("LOCK TABLE driver_auto_sessions IN SHARE ROW EXCLUSIVE MODE");
+        }
+    }
+
+    public List<SwitchBinding> switchBindings(SwitchAsset asset, Long deviceId, Long assetId) {
+        String sql = asset == SwitchAsset.VEHICLE ? """
+                SELECT 'VEHICLE' AS kind, a.id, a.device_id, d.imei, a.vehicle_id AS asset_id, a.company_id
+                FROM vehicle_device_assignments a JOIN devices d ON d.id=a.device_id
+                WHERE a.assignment_status='ACTIVE' AND a.deleted_at IS NULL AND (a.device_id=? OR a.vehicle_id=?)
+                ORDER BY kind, id
+                """ : """
+                SELECT 'MANUAL' AS kind, a.id, a.device_id, d.imei, a.driver_id AS asset_id, a.company_id
+                FROM driver_manual_assignments a LEFT JOIN devices d ON d.id=a.device_id
+                WHERE a.assignment_status='ACTIVE' AND a.deleted_at IS NULL AND (a.device_id=? OR a.driver_id=?)
+                UNION ALL
+                SELECT 'AUTO' AS kind, a.id, a.device_id, a.device_imei, a.driver_id, a.company_id
+                FROM driver_auto_sessions a
+                WHERE a.session_status='ACTIVE' AND (a.device_id=? OR a.driver_id=?)
+                ORDER BY kind, id
+                """;
+        Object[] args = asset == SwitchAsset.VEHICLE ? new Object[]{deviceId, assetId}
+                : new Object[]{deviceId, assetId, deviceId, assetId};
+        return jdbcTemplate.query(sql, (rs, row) -> new SwitchBinding(rs.getString("kind"), rs.getLong("id"),
+                rs.getObject("device_id", Long.class), rs.getString("imei"), rs.getObject("asset_id", Long.class),
+                rs.getLong("company_id")), args);
+    }
+
+    public void endAutoDriverSession(Long id) {
+        jdbcTemplate.update("""
+                UPDATE driver_auto_sessions SET session_status='ENDED', ended_at=NOW(),
+                    ended_reason='WORKSPACE_SWITCH', updated_at=NOW()
+                WHERE id=? AND session_status='ACTIVE'
+                """, id);
+    }
+
+    public void syncManualDriverVehicle(Long deviceId, Long vehicleId, Long actorId) {
+        jdbcTemplate.update("""
+                UPDATE driver_manual_assignments SET vehicle_id=?, updated_by=?, updated_at=NOW()
+                WHERE device_id=? AND assignment_status='ACTIVE' AND deleted_at IS NULL
+                """, vehicleId, actorId, deviceId);
     }
 
     public List<AssetAssignmentRow> assetAssignmentList(Long actorCompanyId, String role) {
@@ -201,7 +261,7 @@ public class AssignmentRepository {
                 FROM vehicles v JOIN companies c ON c.id = v.company_id
                 WHERE v.deleted_at IS NULL AND c.deleted_at IS NULL
                 """;
-        if (isGlobalRole(role)) return jdbcTemplate.query(sql + " ORDER BY c.company_name, label", lookupMapper());
+        if (isGlobalRole(role)) return jdbcTemplate.query(sql + " AND c.company_code = 'ALELS_TECH_INDONESIA' ORDER BY label", lookupMapper());
         if (isOwnCompanyRole(role)) {
             return jdbcTemplate.query(sql + " AND v.company_id = ? ORDER BY c.company_name, label", lookupMapper(), actorCompanyId);
         }
@@ -244,7 +304,7 @@ public class AssignmentRepository {
                 FROM asset_drivers d JOIN companies c ON c.id = d.company_id
                 WHERE d.deleted_at IS NULL AND c.deleted_at IS NULL AND COALESCE(d.status, 'ACTIVE') = 'ACTIVE'
                 """;
-        if (isGlobalRole(role)) return jdbcTemplate.query(sql + " ORDER BY c.company_name, label", lookupMapper());
+        if (isGlobalRole(role)) return jdbcTemplate.query(sql + " AND c.company_code = 'ALELS_TECH_INDONESIA' ORDER BY label", lookupMapper());
         if (isOwnCompanyRole(role)) {
             return jdbcTemplate.query(sql + " AND d.company_id = ? ORDER BY c.company_name, label", lookupMapper(), actorCompanyId);
         }

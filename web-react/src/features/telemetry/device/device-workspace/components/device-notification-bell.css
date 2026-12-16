@@ -1,0 +1,9 @@
+.dw-notification-bell { position: relative; }
+.dw-notification-count { display: inline-flex; min-width: 1.2rem; justify-content: center; padding: 0 .25rem; border-radius: 1rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-size: .7rem; }
+.dw-notification-list { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 30; width: min(25rem, 90vw); max-height: 28rem; overflow: auto; padding: .75rem; border: 1px solid var(--dw-line); border-radius: .5rem; background: var(--dw-surface); color: var(--dw-text); box-shadow: 0 .5rem 1.5rem #0003; }
+.dw-notification-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.dw-notification-list article { border-top: 1px solid var(--dw-line); margin-top: .6rem; padding-top: .6rem; }
+.dw-notification-list article.read { opacity: .7; }
+.dw-notification-list article div { display: grid; gap: .2rem; }
+.dw-notification-list time, .dw-notification-list p { color: var(--dw-muted); font-size: .75rem; }
+.dw-notification-list article button { color: hsl(var(--primary)); font-size: .75rem; text-decoration: underline; }

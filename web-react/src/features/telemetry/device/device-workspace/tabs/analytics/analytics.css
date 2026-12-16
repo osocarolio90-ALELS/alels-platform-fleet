@@ -1,0 +1,48 @@
+.dw-analytics { margin-top: .55rem; color: var(--dw-text); }
+.dw-analytics h2 { font-size: 1.2rem; font-weight: 700; }
+.dw-analytics p { color: var(--dw-muted); margin: .5rem 0; }
+.dw-analytics-controls { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+.dw-analytics-controls label { display: grid; gap: .3rem; min-width: 14rem; font-size: .8rem; }
+.dw-analytics-controls select { background: var(--dw-surface); color: var(--dw-text); border: 1px solid var(--dw-line); border-radius: .35rem; padding: .5rem; }
+.dw-analytics-summary { display: flex; flex-wrap: wrap; gap: .75rem; }
+.dw-analytics-summary div { display: grid; gap: .25rem; background: var(--dw-soft); border: 1px solid var(--dw-line); border-radius: .4rem; padding: .75rem; min-width: 8rem; }
+.dw-analytics-summary span { color: var(--dw-muted); font-size: .75rem; }
+.dw-analytics-table { overflow-x: auto; max-height: 26rem; overflow-y: auto; }
+.dw-analytics-table table { width: 100%; border-collapse: collapse; }
+.dw-analytics-table th, .dw-analytics-table td { padding: .5rem; border-bottom: 1px solid var(--dw-line); text-align: left; }
+.dw-analytics-chart { margin: 1rem 0; }
+.dw-analytics-chart .dw-chart-scroll { overflow-x: auto; border: 1px solid var(--dw-line); border-radius: .4rem; background: var(--dw-soft); }
+.dw-analytics-chart svg { display: block; width: 100%; min-width: 690px; height: auto; }
+.dw-chart-layer { position: relative; min-width: 690px; }
+.dw-chart-tooltip { position: absolute; top: 13%; z-index: 1; pointer-events: none; max-width: 240px; padding: .55rem .7rem; background: var(--dw-surface); border: 1px solid var(--dw-line); border-radius: .45rem; color: var(--dw-text); box-shadow: 0 2px 8px #0002; font-size: .75rem; }
+.dw-chart-tooltip time { display: block; margin-bottom: .25rem; font-weight: 700; }
+.dw-chart-tooltip-row { display: grid; grid-template-columns: .55rem 1fr auto; align-items: center; gap: .4rem; margin-top: .15rem; }
+.dw-chart-tooltip-row i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--dw-chart-color); }
+.dw-chart-tooltip-row strong { white-space: nowrap; }
+.dw-chart-tooltip small { display: block; margin-top: .25rem; }
+.dw-workspace .dw-analytics-chart svg .dw-chart-guide { stroke: var(--dw-muted) !important; stroke-width: 1.4; stroke-dasharray: 4 3; pointer-events: none; }
+.dw-workspace .dw-analytics-chart svg .dw-chart-active-point { fill: var(--dw-chart-color) !important; stroke: var(--dw-surface) !important; stroke-width: 2; pointer-events: none; }
+.dw-workspace .dw-analytics-chart svg text { fill: var(--dw-text) !important; stroke: none !important; font-size: 12px; }
+.dw-workspace .dw-analytics-chart svg .dw-chart-grid { stroke: var(--dw-line) !important; stroke-width: 1; }
+.dw-workspace .dw-analytics-chart svg .dw-chart-trace { fill: none !important; stroke: var(--dw-chart-color) !important; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.dw-workspace .dw-analytics-chart svg .dw-chart-point { fill: var(--dw-chart-color) !important; stroke: var(--dw-soft) !important; stroke-width: .9; }
+.dw-workspace .dw-analytics-chart svg .dw-chart-marker { stroke: var(--dw-chart-color) !important; stroke-dasharray: 5 4; }
+.dw-analytics-chart figcaption { color: var(--dw-muted); font-size: .75rem; margin-top: .35rem; }
+.dw-analytics-subtabs { display: flex; gap: .5rem; border-bottom: 1px solid var(--dw-line); margin-top: 1rem; }
+.dw-analytics-subtabs button { border: 1px solid var(--dw-line); border-bottom: 0; border-radius: .35rem .35rem 0 0; background: var(--dw-surface); color: var(--dw-text); padding: .45rem .8rem; }
+.dw-analytics-subtabs button.active { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.dw-analytics-subtabs { flex-wrap: wrap; margin-bottom: .75rem; }
+.dw-analytics-subtabs button { border-bottom: 1px solid var(--dw-line); border-radius: .4rem; }
+.dw-analysis-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; align-items: start; }
+.dw-analysis-card { background: var(--dw-surface); border: 1px solid var(--dw-line); border-radius: .55rem; padding: .9rem; margin-bottom: .75rem; }
+.dw-analysis-card h3, .dw-analysis-card dt { font-weight: 700; }
+.dw-analysis-card dl div, .dw-analysis-card details { margin-top: .85rem; }
+.dw-analysis-card dd { color: var(--dw-muted); }
+.dw-analysis-presets, .dw-analysis-parameters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .55rem 0; }
+.dw-analysis-parameters { max-height: 10rem; overflow: auto; }
+.dw-analysis-parameters label { display: flex; align-items: center; gap: .3rem; padding: .2rem; }
+.dw-analytics-controls input, .dw-analysis-presets input:not([type]) { min-width: 0; background: var(--dw-surface); color: var(--dw-text); border: 1px solid var(--dw-line); border-radius: .35rem; padding: .5rem; }
+.dw-analysis-layout .dw-analytics-controls label { min-width: min(9rem, 100%); }
+.dw-analytics-period { align-items: flex-start; }
+.dw-analytics-period > button { margin-top: calc(1.2rem + .3rem); }
+@media (max-width: 950px) { .dw-analysis-layout { grid-template-columns: minmax(0, 1fr); } }

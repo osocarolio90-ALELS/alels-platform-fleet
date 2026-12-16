@@ -1,9 +1,14 @@
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { Activity, BatteryCharging, CircleParking, Fuel, Gauge, Maximize, Minimize2, Minus, Plus, UserRound } from "lucide-react";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Activity, ArrowLeftRight, BatteryCharging, CircleParking, Fuel, Gauge, Maximize, Minimize2, Minus, Plus, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { StatusIndicator } from "@/components/ui/status-indicator";
 import { Button } from "@/components/ui/button";
+import { SearchableSelect } from "@/components/ui/searchable-select";
+import { isAxiosError } from "axios";
+import { normalizeRole } from "@/lib/role-access";
+import { useAuthStore } from "@/stores/auth-store";
+import { getSwitchOptions, getSwitchPreview, switchWorkspaceAsset, type AssignmentSwitchPreview, type SwitchAsset } from "@/features/telemetry/assignment/api/assignment-api";
 import { getDriverPhoto } from "@/features/asset-register/api/driver-register-api";
 import { getDeviceWorkspaceEvents, getDeviceWorkspaceHistoricalRoutes } from "../api/device-workspace-telemetry-api";
 import { InstrumentGauge } from "../components/instrument-gauge";
@@ -16,6 +21,80 @@ import { completeBottomInstruments, resolveBottomInstrument } from "../utils/bot
 import type { InstrumentMapping, WorkspaceDataParameter, WorkspaceEvent, WorkspaceTelemetry } from "../types/device-workspace-telemetry";
 
 type Props={deviceId:number;live:boolean;refreshToken:number;clusterRef:React.RefObject<HTMLDivElement>};
+
+function AssignmentSwitch({ deviceId, imei, asset }: { deviceId: number; imei: string; asset: SwitchAsset }) {
+  const user = useAuthStore(state => state.user);
+  const queryClient = useQueryClient();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [selection, setSelection] = useState("");
+  const label = asset === "DRIVER" ? "Driver" : "Vehicle";
+  const scope = ["workspace-assignment", user?.id, user?.companyId, user?.role, deviceId, asset];
+  const options = useQuery({
+    queryKey: [...scope, "options"], enabled: open, gcTime: 0,
+    queryFn: ({ signal }) => getSwitchOptions(deviceId, asset, signal),
+  });
+  const preview = useQuery({
+    queryKey: [...scope, "preview", selection], enabled: open && !!selection, retry: false, gcTime: 0,
+    queryFn: ({ signal }) => getSwitchPreview(deviceId, asset, Number(selection), signal),
+  });
+  const mutation = useMutation({
+    mutationFn: (expected: AssignmentSwitchPreview) => switchWorkspaceAsset(deviceId, asset, Number(selection), expected),
+    onSuccess: async () => {
+      dialog.current?.close();
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["device-workspace"] }),
+        queryClient.invalidateQueries({ queryKey: ["telemetry-devices"] }),
+        queryClient.invalidateQueries({ queryKey: ["workspace-assignment"] }),
+      ]);
+    },
+  });
+  if (!normalizeRole(user?.role)) return null;
+  const chosen = options.data?.find(option => String(option.id) === selection);
+  const sourceImeis = [...new Set(preview.data?.bindings.filter(binding =>
+    binding.assetId === Number(selection) && binding.deviceId !== deviceId && binding.imei).map(binding => binding.imei))];
+  const replacesTarget = preview.data?.bindings.some(binding =>
+    binding.deviceId === deviceId && binding.assetId !== Number(selection));
+  const error = mutation.error ?? preview.error ?? options.error;
+  const message = isAxiosError(error) ? error.response?.data?.message || error.message : errorMessage(error);
+  return <>
+    <Button type="button" size="icon" variant="outline" aria-label={`Switch ${label.toLowerCase()}`} title={`Switch ${label}`}
+      onClick={() => {
+        setSelection("");
+        mutation.reset();
+        dialog.current?.showModal();
+        setOpen(true);
+      }}><ArrowLeftRight className="h-4 w-4" aria-hidden="true"/></Button>
+    <dialog ref={dialog} className="dw-trip-delete-dialog dw-assignment-dialog" aria-label={`Switch ${label}`}
+      onCancel={event => { if (mutation.isPending) event.preventDefault(); }}
+      onClose={() => { setOpen(false); setSelection(""); }}>
+      <header><h2>Switch {label} · IMEI {imei}</h2></header>
+      <div className="dw-assignment-body">
+        <SearchableSelect label={label} value={selection}
+          onChange={value => { setSelection(value); mutation.reset(); }}
+          disabled={options.isLoading || mutation.isPending}
+          options={(options.data ?? []).map(option => ({ value: String(option.id), label: option.label,
+            extra: [option.code, option.companyName].filter(Boolean).join(" · ") }))}
+          placeholder={options.isLoading ? "Memuat aset…" : "Pilih aset"}/>
+        {options.isSuccess && !options.data.length && <p>Tidak ada aset yang tersedia dalam cakupan akun ini.</p>}
+        {preview.isFetching && <p role="status">Memeriksa assignment aktif…</p>}
+        {chosen && preview.data && <div>
+          {sourceImeis.length > 0 && <p><strong>{chosen.label}</strong> masih ditugaskan pada IMEI {sourceImeis.join(", ")}. Jika setuju, penugasan tersebut akan dilepas.</p>}
+          {replacesTarget && <p>Penugasan {label.toLowerCase()} saat ini pada IMEI {imei} akan diganti.</p>}
+          <p>Setujui penugasan <strong>{chosen.label}</strong> ke IMEI <strong>{imei}</strong>?</p>
+        </div>}
+        {error && <p role="alert">{message}</p>}
+        {mutation.isError && selection && <Button type="button" variant="outline"
+          onClick={() => { mutation.reset(); void preview.refetch(); }}>Periksa ulang</Button>}
+      </div>
+      <footer>
+        <Button type="button" variant="outline" disabled={mutation.isPending} onClick={() => dialog.current?.close()}>Cancel</Button>
+        <Button type="button" disabled={!chosen || !preview.data || preview.isFetching || !!error || mutation.isPending}
+          onClick={() => { if (preview.data) mutation.mutate(preview.data); }}>{mutation.isPending ? "Menyimpan…" : "Agree"}</Button>
+      </footer>
+    </dialog>
+  </>;
+}
 
 export function TelemetryWorkspaceTab({deviceId,live,refreshToken,clusterRef}:Props){
  const [mapMode,setMapMode]=useState<"2d"|"3d">("2d"),[zoom,setZoom]=useState(15),[fullscreen,setFullscreen]=useState(false);
@@ -54,12 +133,12 @@ export function TelemetryWorkspaceTab({deviceId,live,refreshToken,clusterRef}:Pr
     <div className="dw-bottom-instruments">{completeBottomInstruments(data.configuration.bottomItems).map(item=><BottomInstrument key={item.slot} item={item} parameter={resolveBottomInstrument(instrumentData,item)}/>)}</div>
    </section>
   </div>
-  <aside className="dw-right-column"><DriverPanel data={data}/><VehiclePanel data={data}/><RecentEventsPanel events={eventRows} error={events.isError} hasMore={Boolean(events.hasNextPage)} loading={events.isFetchingNextPage} onMore={()=>void events.fetchNextPage()}/></aside>
+  <aside className="dw-right-column"><DriverPanel data={data} deviceId={deviceId}/><VehiclePanel data={data} deviceId={deviceId}/><RecentEventsPanel events={eventRows} error={events.isError} hasMore={Boolean(events.hasNextPage)} loading={events.isFetchingNextPage} onMore={()=>void events.fetchNextPage()}/></aside>
  </div>;
 }
 
-function DriverPanel({data}:{data:WorkspaceTelemetry}){const photo=useSecurePhoto(data.driver.photoUrl);return <section className="dw-panel dw-info-panel"><h2>Driver Information</h2>{!data.driver.paired?<NotPairing label="Driver"/>:<div className="dw-driver-content"><div className="dw-driver-photo">{photo?<img src={photo} alt={data.driver.driverName||"Driver"}/>:<UserRound/>}</div><dl>{infoRows([["Driver Name",data.driver.driverName],["Driver ID",data.driver.driverId],["Employee ID",data.driver.employeeId],["License Number",data.driver.licenseNumber],["License Type",data.driver.licenseType],["Country",data.driver.country],["Phone Number",data.driver.phoneNumber],["RFID / iButton",data.driver.rfidIbutton]])}</dl></div>}</section>;}
-function VehiclePanel({data}:{data:WorkspaceTelemetry}){return <section className="dw-panel dw-info-panel"><h2>Vehicle Information</h2>{!data.vehicle.paired?<NotPairing label="Vehicle"/>:<dl className="dw-vehicle-info">{infoRows([["Vehicle Name",data.vehicle.vehicleName],["Vehicle Code",data.vehicle.vehicleCode],["Plate Number",data.vehicle.plateNumber],["Type",data.vehicle.type],["Brand",data.vehicle.brand],["Model",data.vehicle.model],["Year",data.vehicle.year],["Energy",data.vehicle.energy],["Ownership",data.vehicle.ownership],["Tank Capacity",data.vehicle.capacity],["Country",data.vehicle.country]])}</dl>}</section>;}
+function DriverPanel({data,deviceId}:{data:WorkspaceTelemetry;deviceId:number}){const photo=useSecurePhoto(data.driver.photoUrl);return <section className="dw-panel dw-info-panel"><div className="dw-assignment-heading"><h2>Driver Information</h2><AssignmentSwitch deviceId={deviceId} imei={data.device.imei} asset="DRIVER"/></div>{!data.driver.paired?<NotPairing label="Driver"/>:<div className="dw-driver-content"><div className="dw-driver-photo">{photo?<img src={photo} alt={data.driver.driverName||"Driver"}/>:<UserRound/>}</div><dl>{infoRows([["Driver Name",data.driver.driverName],["Driver ID",data.driver.driverId],["Employee ID",data.driver.employeeId],["License Number",data.driver.licenseNumber],["License Type",data.driver.licenseType],["Country",data.driver.country],["Phone Number",data.driver.phoneNumber],["RFID / iButton",data.driver.rfidIbutton]])}</dl></div>}</section>;}
+function VehiclePanel({data,deviceId}:{data:WorkspaceTelemetry;deviceId:number}){return <section className="dw-panel dw-info-panel"><div className="dw-assignment-heading"><h2>Vehicle Information</h2><AssignmentSwitch deviceId={deviceId} imei={data.device.imei} asset="VEHICLE"/></div>{!data.vehicle.paired?<NotPairing label="Vehicle"/>:<dl className="dw-vehicle-info">{infoRows([["Vehicle Name",data.vehicle.vehicleName],["Vehicle Code",data.vehicle.vehicleCode],["Plate Number",data.vehicle.plateNumber],["Type",data.vehicle.type],["Brand",data.vehicle.brand],["Model",data.vehicle.model],["Year",data.vehicle.year],["Energy",data.vehicle.energy],["Ownership",data.vehicle.ownership],["Tank Capacity",data.vehicle.capacity],["Country",data.vehicle.country]])}</dl>}</section>;}
 function RecentEventsPanel({events,error,hasMore,loading,onMore}:{events:WorkspaceEvent[];error:boolean;hasMore:boolean;loading:boolean;onMore:()=>void}){return <section className="dw-panel dw-events-panel"><h2>Recent Events</h2><div className="dw-events-scroll">{events.map((event,index)=><article key={`${event.id}-${index}`}><time>{formatDate(event.occurredAt)}</time><div><strong>{event.title}</strong><span>{event.message}</span></div><Status value={event.severity}/></article>)}{error?<div className="dw-not-pairing">Recent events could not be loaded. Please refresh.</div>:!events.length?<div className="dw-not-pairing">No event received for this IMEI.</div>:null}{hasMore?<Button type="button" variant="ghost" disabled={loading} onClick={onMore}>{loading?"Loading...":"Load previous events"}</Button>:null}</div></section>;}
 
 function BottomInstrument({item,parameter}:{item:InstrumentMapping;parameter?:WorkspaceDataParameter}){const Icon=iconFor(item.icon);return <article><Icon/><div><small>{parameter?.label||item.label||"Waiting for data"}</small><strong>{parameter?formatParameter(parameter,item.unit):"–"}</strong></div></article>;}

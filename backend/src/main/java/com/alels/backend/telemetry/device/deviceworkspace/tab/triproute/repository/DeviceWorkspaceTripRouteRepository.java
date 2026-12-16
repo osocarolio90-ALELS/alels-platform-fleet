@@ -37,27 +37,47 @@ public class DeviceWorkspaceTripRouteRepository {
 
     public DeviceWorkspaceTripRouteRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
-    public DeleteDeviceHistoryResponse deleteAllHistory(String imei, Instant resetAt) {
-        Long telemetryCutoff = jdbc.queryForObject("SELECT MAX(id) FROM telemetry WHERE imei = ?", Long.class, imei);
-        Long rawPacketCutoff = jdbc.queryForObject("SELECT MAX(id) FROM raw_packets WHERE imei = ?", Long.class, imei);
-        int events = telemetryCutoff == null ? jdbc.update("DELETE FROM telemetry_events WHERE imei = ?", imei) : jdbc.update(
-                "DELETE FROM telemetry_events WHERE imei = ? AND (telemetry_id IS NULL OR telemetry_id <= ?)", imei, telemetryCutoff);
-        int alerts = telemetryCutoff == null ? 0 : jdbc.update(
-                "DELETE FROM telemetry_alerts WHERE imei = ? AND (telemetry_id IS NULL OR telemetry_id <= ?)", imei, telemetryCutoff);
-        int normalized = telemetryCutoff == null ? 0 : jdbc.update(
-                "DELETE FROM telemetry_normalized WHERE imei = ? AND telemetry_id <= ?", imei, telemetryCutoff);
-        int io = telemetryCutoff == null ? 0 : jdbc.update(
-                "DELETE FROM telemetry_io WHERE imei = ? AND telemetry_id <= ?", imei, telemetryCutoff);
-        int latestPosition = jdbc.update("DELETE FROM device_latest_position WHERE imei = ?", imei);
-        int presence = jdbc.update("DELETE FROM device_presence_cache_shadow WHERE imei = ?", imei);
-        int telemetry = telemetryCutoff == null ? 0 : jdbc.update(
-                "DELETE FROM telemetry WHERE imei = ? AND id <= ?", imei, telemetryCutoff);
-        int rawPackets = rawPacketCutoff == null ? 0 : jdbc.update(
-                "DELETE FROM raw_packets WHERE imei = ? AND id <= ?", imei, rawPacketCutoff);
-        return new DeleteDeviceHistoryResponse(imei, resetAt.toString(), telemetry, io, normalized,
-                alerts, events, rawPackets, latestPosition, presence);
+    public DeleteDeviceHistoryResponse deleteAllHistory(String imei, List<TimeWindow> ranges, Instant resetAt) {
+        String values = String.join(",", ranges.stream().map(ignored -> "(?::timestamptz, ?::timestamptz)").toList());
+        String sql = """
+                WITH selected_ranges(from_at, to_at) AS (VALUES %s),
+                deleted_telemetry AS (
+                    DELETE FROM telemetry t
+                    WHERE t.imei = ? AND EXISTS (
+                        SELECT 1 FROM selected_ranges r
+                        WHERE COALESCE(t.device_time, t.server_time) BETWEEN r.from_at AND r.to_at
+                    )
+                    RETURNING t.id, t.imei
+                ),
+                deleted_io AS (
+                    DELETE FROM telemetry_io io USING deleted_telemetry t
+                    WHERE io.imei = t.imei AND io.telemetry_id = t.id RETURNING 1
+                ),
+                deleted_normalized AS (
+                    DELETE FROM telemetry_normalized n USING deleted_telemetry t
+                    WHERE n.imei = t.imei AND n.telemetry_id = t.id RETURNING 1
+                )
+                SELECT (SELECT COUNT(*) FROM deleted_telemetry) AS telemetry_rows,
+                       (SELECT COUNT(*) FROM deleted_io) AS io_rows,
+                       (SELECT COUNT(*) FROM deleted_normalized) AS normalized_rows
+                """.formatted(values);
+        List<Object> args = selectedRangeArgs(ranges);
+        args.add(imei);
+        return jdbc.queryForObject(sql, (rs, row) -> new DeleteDeviceHistoryResponse(imei, resetAt.toString(),
+                rs.getInt("telemetry_rows"), rs.getInt("io_rows"), rs.getInt("normalized_rows"),
+                0, 0, 0, 0, 0), args.toArray());
     }
 
+    public TimeWindow historyBounds(String imei) {
+        return jdbc.queryForObject("""
+                SELECT MIN(COALESCE(device_time,server_time)) AS first_at,
+                       MAX(COALESCE(device_time,server_time)) AS last_at
+                FROM telemetry WHERE imei=?
+                """, (rs, row) -> {
+            Timestamp first = rs.getTimestamp("first_at");
+            return first == null ? null : new TimeWindow(first.toInstant(), rs.getTimestamp("last_at").toInstant());
+        }, imei);
+    }
 
     public void scanPoints(String imei, Instant from, Instant to, InstrumentSourceProfile profile, Consumer<TelemetryPoint> consumer) {
         SourceRef speed = sourceRef(profile == null ? "__gps_speed__" : cleanSource(profile.speedSource(), "__gps_speed__"));

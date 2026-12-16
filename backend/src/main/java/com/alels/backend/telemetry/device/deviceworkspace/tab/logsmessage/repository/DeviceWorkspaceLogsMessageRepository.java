@@ -14,18 +14,24 @@ import com.alels.backend.telemetry.device.deviceworkspace.tab.logsmessage.dto.De
 
 @Repository
 public class DeviceWorkspaceLogsMessageRepository {
+    private static final String TRAFFIC_FILTER = "WHERE imei=? AND created_at BETWEEN ? AND ? AND (?='' OR event_type=?) AND (?='' OR UPPER(channel)=?) AND (?='' OR LOWER(COALESCE(message,'')||' '||COALESCE(remote_address,'')||' '||COALESCE(event_type,'')) LIKE '%'||LOWER(?)||'%')";
     private final JdbcTemplate jdbc;
     public DeviceWorkspaceLogsMessageRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     public long trafficCount(String imei, Instant from, Instant to, String search, String event, String transport) {
-        return jdbc.queryForObject("SELECT COUNT(*) FROM tcp_logs WHERE imei=? AND created_at BETWEEN ? AND ? AND (?='' OR event_type=?) AND (?='' OR UPPER(channel)=?) AND (?='' OR LOWER(COALESCE(message,'')||' '||COALESCE(remote_address,'')||' '||COALESCE(event_type,'')) LIKE '%'||LOWER(?)||'%')",
+        return jdbc.queryForObject("SELECT COUNT(*) FROM tcp_logs " + TRAFFIC_FILTER,
                 Long.class, imei, timestamp(from), timestamp(to), event, event, transport, transport, search, search);
     }
     public List<TrafficRow> traffic(String imei, Instant from, Instant to, String search, String event, String transport, int page, int size) {
-        return jdbc.query("SELECT id,created_at,event_type,imei,bytes_in,bytes_out,remote_address,channel,protocol,message FROM tcp_logs WHERE imei=? AND created_at BETWEEN ? AND ? AND (?='' OR event_type=?) AND (?='' OR UPPER(channel)=?) AND (?='' OR LOWER(COALESCE(message,'')||' '||COALESCE(remote_address,'')||' '||COALESCE(event_type,'')) LIKE '%'||LOWER(?)||'%') ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?",
+        return jdbc.query("SELECT id,created_at,event_type,imei,bytes_in,bytes_out,remote_address,channel,protocol,message FROM tcp_logs " + TRAFFIC_FILTER + " ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?",
                 (rs,n)->new TrafficRow(rs.getLong("id"),rs.getTimestamp("created_at").toInstant().toString(),rs.getString("event_type"),title(rs.getString("event_type")),rs.getString("imei"),nullableLong(rs,"bytes_in"),nullableLong(rs,"bytes_out"),rs.getString("remote_address"),upper(rs.getString("channel")),source(rs.getString("protocol")),protocol(rs.getString("protocol")),status(rs.getString("event_type")),rs.getString("message")),
                 imei,timestamp(from),timestamp(to),event,event,transport,transport,search,search,size,(long)page*size);
     }
+    public int deleteTraffic(String imei, Instant from, Instant to, String search, String event, String transport) {
+        return jdbc.update("DELETE FROM tcp_logs " + TRAFFIC_FILTER, imei, timestamp(from), timestamp(to),
+                event, event, transport, transport, search, search);
+    }
+
     public long packetCount(String imei, Instant from, Instant to, String direction) {
         return jdbc.queryForObject("SELECT COUNT(*) FROM raw_packets WHERE imei=? AND received_at BETWEEN ? AND ? AND (?='' OR CASE WHEN UPPER(COALESCE(direction,'')) IN ('TX','OUT','OUTBOUND','SERVER_TO_DEVICE') THEN 'TX' ELSE 'RX' END=?)",Long.class,imei,timestamp(from),timestamp(to),direction,direction);
     }

@@ -53,7 +53,6 @@ import com.alels.backend.telemetry.device.repository.TelemetryDeviceRepository.D
 
 @Service
 public class DeviceWorkspaceTripRouteService {
-    static final Duration MAX_RANGE = Duration.ofDays(31);
     private static final Duration MAX_PACKET_GAP = Duration.ofMinutes(30);
     private static final double MOVEMENT_SPEED_KMH = 5.0;
     private static final double MAX_PLAUSIBLE_SPEED_KMH = 220.0;
@@ -75,7 +74,21 @@ public class DeviceWorkspaceTripRouteService {
     @Transactional(readOnly = true)
     public TripListResponse trips(JwtUserContext user, Long deviceId, String fromValue, String toValue) {
         DeviceAccess device = scopedDevice(user, deviceId);
-        TimeRange range = range(fromValue, toValue);
+        return trips(device, range(fromValue, toValue));
+    }
+
+    @Transactional(readOnly = true)
+    public TripListResponse allTrips(JwtUserContext user, Long deviceId) {
+        DeviceAccess device = scopedDevice(user, deviceId);
+        TimeWindow bounds = repository.historyBounds(device.imei());
+        if (bounds == null) {
+            return new TripListResponse(List.of(), List.of(), repository.vehicleEnergyGroup(deviceId, device.companyId()), List.of());
+        }
+        return trips(device, new TimeRange(bounds.from(), bounds.to()));
+    }
+
+    private TripListResponse trips(DeviceAccess device, TimeRange range) {
+        Long deviceId = device.id();
         TripListAccumulator accumulator = new TripListAccumulator();
         InstrumentSourceProfile sourceProfile = effectiveSourceProfile(device);
         repository.scanPoints(device.imei(), range.from(), range.to(), sourceProfile, accumulator::accept);
@@ -284,9 +297,6 @@ public class DeviceWorkspaceTripRouteService {
             parsed.add(checked);
         }
         parsed.sort(Comparator.comparing(timeWindow -> timeWindow.from()));
-        if (Duration.between(parsed.getFirst().from(), parsed.getLast().to()).compareTo(MAX_RANGE) > 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Selected Trip/Stop ranges cannot span more than 31 days.");
-        }
         List<TimeWindow> merged = new ArrayList<>();
         for (TimeWindow candidate : parsed) {
             if (merged.isEmpty()) {
@@ -312,8 +322,6 @@ public class DeviceWorkspaceTripRouteService {
         }
         List<RouteWindow> result = new ArrayList<>();
         Set<String> ids = new LinkedHashSet<>();
-        Instant minimum = null;
-        Instant maximum = null;
         for (SelectedRouteRange selected : request.ranges()) {
             if (selected == null || selected.tripId() == null || selected.tripId().isBlank()
                     || selected.from() == null || selected.to() == null) {
@@ -325,11 +333,6 @@ public class DeviceWorkspaceTripRouteService {
             }
             TimeWindow checked = selectedTimeWindow(selected.from(), selected.to());
             result.add(new RouteWindow(tripId, checked.from(), checked.to()));
-            minimum = minimum == null || checked.from().isBefore(minimum) ? checked.from() : minimum;
-            maximum = maximum == null || checked.to().isAfter(maximum) ? checked.to() : maximum;
-        }
-        if (minimum != null && maximum != null && Duration.between(minimum, maximum).compareTo(MAX_RANGE) > 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Selected Trip/Stop routes cannot span more than 31 days.");
         }
         return List.copyOf(result);
     }
@@ -353,7 +356,8 @@ public class DeviceWorkspaceTripRouteService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "IMEI confirmation does not match the selected device.");
         }
-        DeleteDeviceHistoryResponse result = repository.deleteAllHistory(device.imei(), Instant.now());
+        List<TimeWindow> ranges = selectedRanges(request.ranges());
+        DeleteDeviceHistoryResponse result = repository.deleteAllHistory(device.imei(), ranges, Instant.now());
         auditLogService.logTelemetryHistoryDeletion(user.userId(), device.companyId(), device.imei(), result.totalDeletedRows());
         return result;
     }
@@ -806,9 +810,6 @@ public class DeviceWorkspaceTripRouteService {
             if (duration.isNegative()) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trip/Idle/Stop selection cannot end before it starts.");
             }
-            if (duration.compareTo(MAX_RANGE) > 0) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trip/Idle/Stop selection cannot exceed 31 days.");
-            }
             // A one-packet state transition legitimately has start == finish. Keep that exact
             // device-time instant so the packet can still be selected for route/log/event history.
             return new TimeWindow(from, to);
@@ -819,11 +820,13 @@ public class DeviceWorkspaceTripRouteService {
     }
 
     private TimeRange range(String fromValue, String toValue) {
+        if (fromValue == null || toValue == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trip range requires both start and end timestamps.");
+        }
         try {
             Instant from = Instant.parse(fromValue), to = Instant.parse(toValue);
             Duration duration = Duration.between(from, to);
             if (duration.isNegative() || duration.isZero()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trip range must end after it starts.");
-            if (duration.compareTo(MAX_RANGE) > 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trip range cannot exceed 31 days.");
             return new TimeRange(from, to);
         } catch (DateTimeParseException exception) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trip range must use ISO-8601 timestamps.", exception);

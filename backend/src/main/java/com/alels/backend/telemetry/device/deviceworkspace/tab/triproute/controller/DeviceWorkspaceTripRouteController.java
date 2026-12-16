@@ -36,7 +36,9 @@ public class DeviceWorkspaceTripRouteController {
 
     @GetMapping
     public TripListResponse trips(Authentication authentication, @PathVariable Long deviceId,
-                                  @RequestParam String from, @RequestParam String to) {
+                                  @RequestParam(required = false) String from, @RequestParam(required = false) String to,
+                                  @RequestParam(defaultValue = "false") boolean all) {
+        if (all) return service.allTrips(user(authentication), deviceId);
         return service.trips(user(authentication), deviceId, from, to);
     }
 

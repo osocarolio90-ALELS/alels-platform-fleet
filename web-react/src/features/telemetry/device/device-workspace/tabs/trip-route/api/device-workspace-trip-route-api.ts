@@ -1,13 +1,20 @@
 import{api}from"@/lib/api";
 import type{DeleteDeviceHistoryResponse,DeviceLogPage,LatestDeviceLog,SelectedDeviceLogPage,SelectedTimeRange,TripDetailResponse,TripListResponse,TripLogRow,TripPlaybackTelemetryRow,TripEvent,SelectedRouteRange,SelectedRoutesResponse}from"../types/device-workspace-trip-route";
 const base=(deviceId:number)=>`/api/telemetry/devices/${deviceId}/workspace/trip-route`;
-export async function getTrips(deviceId:number,from:string,to:string){return(await api.get<TripListResponse>(base(deviceId),{params:{from,to}})).data;}
+export async function getTrips(deviceId: number, period: { from: string; to: string } | "all", signal?: AbortSignal) {
+  return (await api.get<TripListResponse>(base(deviceId), {
+    params: period === "all" ? { all: true } : period,
+    signal,
+  })).data;
+}
 export async function getTripDetail(deviceId:number,from:string,to:string){return(await api.get<TripDetailResponse>(`${base(deviceId)}/detail`,{params:{from,to}})).data;}
 export async function getSelectedRoutes(deviceId:number,ranges:SelectedRouteRange[]){return(await api.post<SelectedRoutesResponse>(`${base(deviceId)}/routes/selection`,{ranges})).data;}
 export async function getSelectedEvents(deviceId:number,ranges:SelectedTimeRange[]){return(await api.post<TripEvent[]>(`${base(deviceId)}/events/selection`,{ranges})).data;}
 export async function getDeviceLogs(deviceId:number,from:string,to:string,limit:number,beforeTime?:string,beforeId?:number){return(await api.get<DeviceLogPage>(`${base(deviceId)}/logs`,{params:{from,to,limit,beforeTime,beforeId}})).data;}
 export async function getLatestDeviceLog(deviceId:number,from:string,to:string){return(await api.get<LatestDeviceLog>(`${base(deviceId)}/logs/latest`,{params:{from,to}})).data;}
-export async function deleteAllDeviceHistory(deviceId:number,imeiConfirmation:string){return(await api.delete<DeleteDeviceHistoryResponse>(`${base(deviceId)}/logs`,{data:{imeiConfirmation}})).data;}
+export async function deleteAllDeviceHistory(deviceId: number, imeiConfirmation: string, ranges: SelectedTimeRange[]) {
+  return (await api.delete<DeleteDeviceHistoryResponse>(`${base(deviceId)}/logs`, {data: {imeiConfirmation, ranges}})).data;
+}
 
 export async function getSelectedDeviceLogs(deviceId:number,ranges:SelectedTimeRange[],page:number,size:number){
  return(await api.post<SelectedDeviceLogPage>(`${base(deviceId)}/logs/selection`,{ranges,page,size})).data;

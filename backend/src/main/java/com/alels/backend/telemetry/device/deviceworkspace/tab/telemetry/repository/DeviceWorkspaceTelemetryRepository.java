@@ -82,7 +82,6 @@ public class DeviceWorkspaceTelemetryRepository {
                 LEFT JOIN energy_reference_countries country ON country.country_code = v.country_code
                 WHERE assignment.device_id = ?
                   AND assignment.company_id = ?
-                  AND v.company_id = ?
                   AND assignment.assignment_status = 'ACTIVE'
                   AND assignment.deleted_at IS NULL
                 ORDER BY assignment.assigned_at DESC
@@ -96,7 +95,7 @@ public class DeviceWorkspaceTelemetryRepository {
                             rs.getString("energy"), rs.getString("ownership"), rs.getString("capacity"),
                             rs.getString("country"), rs.getString("operational_status")
                     )
-                ), deviceId, companyId, companyId).stream().findFirst();
+                ), deviceId, companyId).stream().findFirst();
     }
 
     public Optional<DriverInfo> driver(Long deviceId, Long companyId) {
@@ -118,12 +117,14 @@ public class DeviceWorkspaceTelemetryRepository {
                         UNION ALL
                         SELECT auto_session.driver_id, auto_session.last_seen_at
                         FROM driver_auto_sessions auto_session
+                        JOIN asset_drivers auto_driver ON auto_driver.id=auto_session.driver_id
+                            AND auto_driver.company_id=auto_session.company_id
                         WHERE auto_session.device_id = ? AND auto_session.company_id = ? AND auto_session.session_status = 'ACTIVE'
                     ) active
                     ORDER BY active.event_time DESC
                     LIMIT 1
                 ) selected
-                JOIN asset_drivers driver ON driver.id = selected.driver_id AND driver.company_id = ? AND driver.deleted_at IS NULL
+                JOIN asset_drivers driver ON driver.id = selected.driver_id AND driver.deleted_at IS NULL
                 LEFT JOIN license_master license ON license.id = driver.license_master_id AND license.deleted_at IS NULL
                 LEFT JOIN energy_reference_countries country ON country.country_code = driver.country_code
                 """, (rs, rowNum) -> new DriverInfo(
@@ -133,7 +134,7 @@ public class DeviceWorkspaceTelemetryRepository {
                     valueOrDash(rs.getString("license_type")), valueOrDash(rs.getString("country")),
                     valueOrDash(rs.getString("phone_number")), valueOrDash(rs.getString("rfid_ibutton")),
                     rs.getString("photo_url"), valueOrDash(rs.getString("status"))
-                ), deviceId, companyId, deviceId, companyId, companyId).stream().findFirst();
+                ), deviceId, companyId, deviceId, companyId).stream().findFirst();
     }
 
     public Optional<LatestPacket> latestPacket(String imei) {
